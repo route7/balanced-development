@@ -1,0 +1,1997 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>지방자치와 국가균형발전 — 20년의 웹기록</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Color system */
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --surface-2: #f4f4f4;
+  --border: #e8e8e8;
+  --border-strong: #d0d0d0;
+  --text-primary: #1c1b1f;
+  --text-secondary: #49454f;
+  --text-muted: #79747e;
+  --accent: #1a6b5a;        /* teal — neutral anchor */
+
+  /* Era colors — muted, works on white */
+  --c16: #7a4e2d;   /* 노무현 — warm brown */
+  --c17: #1a4480;   /* 이명박 — navy */
+  --c18: #3a6b3e;   /* 박근혜 — forest */
+  --c19: #5c3d8a;   /* 문재인 — purple */
+  --c20: #9e3c1f;   /* 윤석열 — rust */
+  --c21: #1a6b5a;   /* 이재명 — teal */
+
+  --c16-bg: #f9f2ec;
+  --c17-bg: #edf2fb;
+  --c18-bg: #edf5ee;
+  --c19-bg: #f3eefc;
+  --c20-bg: #fdf0eb;
+  --c21-bg: #e8f5f2;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+
+  --radius: 8px;
+  --radius-sm: 4px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: 'Noto Sans KR', sans-serif;
+  font-weight: 300;
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+/* ── MASTHEAD ── */
+.masthead {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 56px 48px 48px;
+}
+.masthead-inner { max-width: 1120px; margin: 0 auto; }
+.masthead-eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.masthead-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 24px; height: 2px;
+  background: var(--accent);
+}
+.masthead h1 {
+  font-family: 'Noto Serif KR', serif;
+  font-size: clamp(26px, 4vw, 44px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.5px;
+  margin-bottom: 14px;
+  color: var(--text-primary);
+}
+.masthead-sub {
+  font-size: 15px;
+  color: var(--text-secondary);
+  max-width: 640px;
+  line-height: 1.85;
+}
+.masthead-stats {
+  display: flex;
+  gap: 40px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+}
+.stat-item { }
+.stat-value {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.stat-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+/* ── STICKY NAV ── */
+.sticky-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.nav-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-inner::-webkit-scrollbar { display: none; }
+.nav-btn {
+  flex-shrink: 0;
+  padding: 14px 20px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.18s;
+  white-space: nowrap;
+  position: relative;
+  top: 1px;
+}
+.nav-btn:hover { color: var(--text-primary); }
+.nav-btn.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 500;
+}
+.nav-badge {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 1px;
+}
+
+/* ── MAIN LAYOUT ── */
+main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+
+/* ── SECTION HEADERS ── */
+.sec-header {
+  padding: 52px 0 28px;
+}
+.sec-eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sec-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 16px; height: 1px;
+  background: var(--border-strong);
+}
+.sec-title {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+.sec-desc { font-size: 14px; color: var(--text-secondary); max-width: 560px; }
+
+/* ── GOV CARDS ── */
+.gov-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+  margin-bottom: 64px;
+}
+.gov-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  transition: box-shadow 0.18s, transform 0.18s;
+}
+.gov-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+.gc-era-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.gc-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.gc-era {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+}
+.gc-multi-badge {
+  margin-left: auto;
+  font-size: 10px;
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-family: 'IBM Plex Mono', monospace;
+  white-space: nowrap;
+}
+.gc-title {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.4;
+  margin-bottom: 10px;
+}
+.gc-slogan {
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--text-secondary);
+  border-left: 2px solid var(--border);
+  padding-left: 12px;
+  margin-bottom: 16px;
+  font-style: italic;
+}
+.gc-keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 16px;
+}
+.kw-chip {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-family: 'IBM Plex Mono', monospace;
+}
+.gc-link {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+  transition: color 0.15s, border-color 0.15s;
+  word-break: break-all;
+  display: block;
+  margin-top: 4px;
+}
+.gc-link:hover { color: var(--accent); border-color: var(--accent); }
+.gc-sub-section { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+.gc-sub-name { font-size: 12px; font-weight: 500; color: var(--text-secondary); margin-bottom: 6px; }
+
+/* ── AGENDA TRACKER ── */
+.agenda-wrap { margin-bottom: 64px; }
+.agenda-chip-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.ag-chip {
+  padding: 8px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 24px;
+  background: var(--surface);
+  cursor: pointer;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 13px;
+  color: var(--text-secondary);
+  transition: all 0.18s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ag-chip:hover { border-color: var(--text-primary); color: var(--text-primary); }
+.ag-chip.active {
+  background: var(--text-primary);
+  border-color: var(--text-primary);
+  color: white;
+}
+
+.ag-panel { display: none; }
+.ag-panel.active { display: block; }
+
+.ag-header {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  margin-bottom: 16px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.ag-header-icon { font-size: 24px; flex-shrink: 0; margin-top: 2px; }
+.ag-header-title {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+.ag-header-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.75; }
+
+.ag-rows {
+  display: grid;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.ag-row {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  background: var(--surface);
+}
+.ag-row-label {
+  padding: 18px 16px 18px 20px;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.ag-row-era {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+.ag-row-name { font-size: 13px; font-weight: 500; }
+.ag-row-content { padding: 18px 20px; position: relative; }
+.ag-row-phrase {
+  font-size: 13px;
+  font-weight: 500;
+  font-family: 'Noto Serif KR', serif;
+  margin-bottom: 5px;
+  padding-right: 80px;
+}
+.ag-row-detail { font-size: 12px; color: var(--text-secondary); line-height: 1.75; margin-bottom: 6px; }
+.ag-row-source {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: var(--text-muted);
+}
+.ag-row-source a { color: inherit; }
+.ag-stage-badge {
+  position: absolute;
+  top: 18px; right: 16px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+/* ── KEYWORD SECTION ── */
+.kw-section { margin-bottom: 64px; }
+
+/* Pendulum chart — compact */
+.pendulum-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  margin-bottom: 20px;
+}
+.pendulum-title {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+.pendulum-chart {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+.pend-block {
+  padding: 7px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.pend-arrow {
+  font-size: 14px;
+  color: var(--text-muted);
+  padding: 0 6px;
+}
+.pendulum-note {
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  border-left: 3px solid var(--border);
+  padding-left: 14px;
+}
+
+/* Keyword columns — compact */
+.kw-columns {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.kw-col { background: var(--surface); }
+.kw-col-head {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--border);
+}
+.kw-col-era {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+  letter-spacing: 0.3px;
+}
+.kw-col-president {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+.kw-col-bar {
+  height: 3px;
+  margin-top: 8px;
+  border-radius: 1px;
+}
+.kw-col-body { padding: 10px; }
+.kw-tag {
+  display: block;
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 5px;
+  line-height: 1.4;
+  font-family: 'IBM Plex Mono', monospace;
+}
+.kw-tag.lg { font-size: 13px; font-weight: 600; }
+.kw-tag.md { font-size: 12px; font-weight: 500; }
+
+/* ── STRUCTURE SECTION ── */
+.structure-section { margin-bottom: 64px; }
+.struct-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.struct-row {
+  display: flex;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  gap: 12px;
+  min-height: 64px;
+}
+.struct-row:last-child { border-bottom: none; }
+.struct-era {
+  width: 100px;
+  flex-shrink: 0;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+.struct-boxes {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.struct-box {
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  border-left: 3px solid currentColor;
+}
+.struct-box-sub {
+  font-size: 10px;
+  font-weight: 300;
+  margin-top: 2px;
+  opacity: 0.7;
+  font-family: 'IBM Plex Mono', monospace;
+}
+.struct-plus {
+  font-size: 16px;
+  color: var(--border-strong);
+  font-weight: 300;
+}
+.struct-note {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-left: auto;
+  text-align: right;
+  flex-shrink: 0;
+  max-width: 180px;
+  line-height: 1.5;
+}
+
+/* ── INSIGHT SECTION ── */
+.insight-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  margin-bottom: 64px;
+}
+.insight-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+.insight-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+.insight-title {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+.insight-body { font-size: 13px; color: var(--text-secondary); line-height: 1.85; }
+
+/* ── DOWNLOAD ── */
+.download-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 36px;
+  margin-bottom: 64px;
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.dl-left { flex: 1; min-width: 240px; }
+.dl-title {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.dl-desc { font-size: 13px; color: var(--text-secondary); margin-bottom: 20px; line-height: 1.7; }
+.dl-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.dl-btn {
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.18s;
+  letter-spacing: 0.5px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text-primary);
+}
+.dl-btn:hover { border-color: var(--text-primary); }
+.dl-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+.dl-btn.primary:hover { opacity: 0.9; }
+.dl-right { flex-shrink: 0; }
+.dl-schema {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.85;
+  min-width: 280px;
+  max-width: 360px;
+}
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 32px 0;
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.footer-note { font-size: 12px; color: var(--text-muted); max-width: 480px; line-height: 1.8; }
+.footer-links { }
+.footer-links h4 {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+.footer-links li { list-style: none; margin-bottom: 4px; }
+.footer-links a {
+  font-size: 12px;
+  font-family: 'IBM Plex Mono', monospace;
+  color: var(--text-muted);
+  text-decoration: none;
+}
+.footer-links a:hover { color: var(--accent); }
+
+/* ── CHART: Agenda Priority — compact bar chart ── */
+.chart-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px 16px;
+  margin-bottom: 20px;
+}
+.chart-title {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+.bar-chart {
+  display: flex;
+  gap: 6px;
+  align-items: flex-end;
+  height: 160px; /* COMPACT */
+  padding-bottom: 24px;
+  position: relative;
+}
+.bar-chart::before {
+  content: '';
+  position: absolute;
+  bottom: 24px; left: 0; right: 0;
+  border-top: 1px dashed var(--border);
+}
+.bar-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.bar-group-inner {
+  width: 100%;
+  display: flex;
+  gap: 2px;
+  align-items: flex-end;
+  height: 130px;
+}
+.bar-seg {
+  flex: 1;
+  border-radius: 2px 2px 0 0;
+  min-height: 4px;
+  transition: opacity 0.2s;
+}
+.bar-seg:hover { opacity: 0.7; }
+.bar-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.3;
+  margin-top: 4px;
+  white-space: nowrap;
+}
+.bar-legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-family: 'IBM Plex Mono', monospace;
+}
+.legend-dot {
+  width: 10px; height: 10px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* ── Keyword pendulum viz ── compact */
+.era-kw-chart {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px 16px;
+  margin-bottom: 20px;
+}
+.era-kw-title {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+.era-kw-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+.era-kw-col { }
+.era-kw-col-head {
+  font-size: 11px;
+  font-weight: 500;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid;
+}
+.era-kw-col-era {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 1px;
+}
+.era-kw-item {
+  font-size: 11px;
+  padding: 3px 0;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  border-bottom: 1px solid var(--border);
+}
+.era-kw-item.main {
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--text-primary);
+}
+
+/* ── TOOLTIP ── */
+.nav-btn { position: relative; }
+.nav-tooltip {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--text-primary);
+  color: white;
+  font-size: 11px;
+  font-family: 'Noto Sans KR', sans-serif;
+  white-space: nowrap;
+  padding: 5px 10px;
+  border-radius: 4px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+  z-index: 200;
+  line-height: 1.5;
+  text-align: center;
+  max-width: 160px;
+  white-space: normal;
+}
+.nav-tooltip::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-bottom-color: var(--text-primary);
+}
+.nav-btn:hover .nav-tooltip { opacity: 1; }
+
+/* ── PAPER / REFERENCE SECTION ── */
+.paper-section { margin-bottom: 64px; }
+.paper-intro {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  margin-bottom: 16px;
+  border-left: 3px solid var(--accent);
+}
+.paper-intro-text { font-size: 13px; color: var(--text-secondary); line-height: 1.8; }
+.paper-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.paper-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+}
+.paper-card:hover { box-shadow: var(--shadow-md); }
+.paper-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+  display: inline-block;
+}
+.paper-title {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  margin-bottom: 6px;
+  color: var(--text-primary);
+}
+.paper-meta {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+.paper-summary {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-bottom: 12px;
+}
+.paper-relevance {
+  font-size: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border-left: 2px solid;
+  line-height: 1.7;
+}
+.paper-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+  text-decoration: none;
+  margin-top: 10px;
+  border-bottom: 1px solid var(--border);
+  transition: color 0.15s;
+}
+.paper-link:hover { color: var(--accent); }
+
+/* ── PRESS / PUBLICATIONS SECTION ── */
+.press-section { margin-bottom: 64px; }
+.press-filter {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.press-chip {
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 12px;
+  font-family: 'IBM Plex Mono', monospace;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.press-chip:hover { border-color: var(--text-primary); }
+.press-chip.active { background: var(--text-primary); color: white; border-color: var(--text-primary); }
+.press-list { display: grid; gap: 8px; }
+.press-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 16px;
+  align-items: start;
+  transition: box-shadow 0.15s;
+}
+.press-item:hover { box-shadow: var(--shadow-sm); }
+.press-item-era {
+  width: 68px;
+  flex-shrink: 0;
+  text-align: center;
+}
+.press-item-era-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  margin: 0 auto 4px;
+}
+.press-item-era-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.3;
+}
+.press-item-body { }
+.press-item-type {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+}
+.press-item-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.4;
+  margin-bottom: 5px;
+}
+.press-item-desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+.press-item-meta {
+  text-align: right;
+  flex-shrink: 0;
+}
+.press-item-date {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+.press-item-source {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  display: inline-block;
+}
+.press-item a { text-decoration: none; }
+.press-item a:hover .press-item-title { color: var(--accent); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .masthead { padding: 36px 24px 32px; }
+  .kw-columns { grid-template-columns: repeat(3, 1fr); }
+  .era-kw-grid { grid-template-columns: repeat(3, 1fr); }
+  .bar-chart { height: 120px; }
+  .bar-group-inner { height: 90px; }
+  .gov-grid { grid-template-columns: 1fr; }
+  .download-section { flex-direction: column; }
+}
+@media (max-width: 600px) {
+  .kw-columns { grid-template-columns: repeat(2, 1fr); }
+  .era-kw-grid { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="masthead-inner">
+    <p class="masthead-eyebrow">Web Archive Research · 2003 — 2026</p>
+    <h1>지방자치와 국가균형발전<br>20년의 웹기록</h1>
+    <p class="masthead-sub">대통령 직속 지방·균형발전 위원회 웹사이트를 통시적으로 분석합니다. 정부가 바뀌면서 동일한 아젠다가 어떤 언어로 설명되었는지, 어떤 자료와 함께 제시되었는지를 웹기록 속에서 추적합니다.</p>
+    <div class="masthead-stats">
+      <div class="stat-item"><div class="stat-value">6</div><div class="stat-label">정부</div></div>
+      <div class="stat-item"><div class="stat-value">10</div><div class="stat-label">웹사이트</div></div>
+      <div class="stat-item"><div class="stat-value">5</div><div class="stat-label">공통 아젠다</div></div>
+      <div class="stat-item"><div class="stat-value">23년</div><div class="stat-label">아카이브 기간</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- STICKY NAV -->
+<nav class="sticky-nav">
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="jumpTo('s-cards',this)"><span class="nav-badge">01</span>정부별 위원회<span class="nav-tooltip">16대~21대 위원회 명칭·슬로건·키워드·아카이브 URL</span></button>
+    <button class="nav-btn" onclick="jumpTo('s-agenda',this)"><span class="nav-badge">02</span>아젠다 추적기<span class="nav-tooltip">5대 공통 아젠다가 각 정부에서 어떤 언어로 표현됐는지 비교</span></button>
+    <button class="nav-btn" onclick="jumpTo('s-keywords',this)"><span class="nav-badge">03</span>키워드 분포<span class="nav-tooltip">위원회 명칭 진자운동과 시기별 핵심 용어 변화</span></button>
+    <button class="nav-btn" onclick="jumpTo('s-structure',this)"><span class="nav-badge">04</span>위원회 변천<span class="nav-tooltip">분리(17대 3개) → 통합(20·21대 1개) 구조 변화 다이어그램</span></button>
+    <button class="nav-btn" onclick="jumpTo('s-papers',this)"><span class="nav-badge">05</span>연구·논문<span class="nav-tooltip">국가균형발전·지방분권 관련 주요 학술논문 및 연구보고서 요약</span></button>
+    <button class="nav-btn" onclick="jumpTo('s-press',this)"><span class="nav-badge">06</span>언론·간행물<span class="nav-tooltip">각 시기 주요 언론보도 및 정책간행물 목록</span></button>
+    <button class="nav-btn" onclick="jumpTo('s-insight',this)"><span class="nav-badge">07</span>주요 발견<span class="nav-tooltip">웹기록 분석에서 포착한 6가지 핵심 발견</span></button>
+    <button class="nav-btn" onclick="jumpTo('s-download',this)"><span class="nav-badge">08</span>데이터<span class="nav-tooltip">JSON·CSV 다운로드 — 위원회 기본정보·아젠다 비교표</span></button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ══════════════════════════════════
+     01. 정부별 위원회
+══════════════════════════════════ -->
+<div id="s-cards">
+  <div class="sec-header">
+    <p class="sec-eyebrow">Section 01</p>
+    <h2 class="sec-title">정부별 위원회 현황</h2>
+    <p class="sec-desc">각 위원회의 명칭, 슬로건, 핵심 키워드, 원본 아카이브 URL</p>
+  </div>
+
+  <div class="gov-grid">
+
+    <!-- 16대 노무현 -->
+    <div class="gov-card">
+      <div class="gc-era-line">
+        <div class="gc-dot" style="background:var(--c16)"></div>
+        <span class="gc-era">16대 노무현 · 2003–2008</span>
+      </div>
+      <div class="gc-title">국가균형발전위원회</div>
+      <div class="gc-slogan">"누구나 어디서나 행복할 수 있는 균형발전사회"</div>
+      <div class="gc-keywords">
+        <span class="kw-chip" style="background:var(--c16-bg);color:var(--c16)">자립형 지방화</span>
+        <span class="kw-chip" style="background:var(--c16-bg);color:var(--c16)">혁신도시</span>
+        <span class="kw-chip" style="background:var(--c16-bg);color:var(--c16)">공공기관 이전</span>
+        <span class="kw-chip" style="background:var(--c16-bg);color:var(--c16)">균형발전특별회계</span>
+        <span class="kw-chip" style="background:var(--c16-bg);color:var(--c16)">지역혁신체계</span>
+      </div>
+      <a class="gc-link" href="https://archives.knowhow.or.kr/m/policy/report/view/17614" target="_blank">↗ 노무현사료관 — 참여정부 정책보고서</a>
+      <p style="font-size:11px;color:var(--text-muted);margin-top:6px;font-family:'IBM Plex Mono',monospace;">※ 원본 웹사이트 소실 — 사료관·국정운영백서 참조</p>
+    </div>
+
+    <!-- 17대 이명박 -->
+    <div class="gov-card">
+      <div class="gc-era-line">
+        <div class="gc-dot" style="background:var(--c17)"></div>
+        <span class="gc-era">17대 이명박 · 2008–2013</span>
+        <span class="gc-multi-badge">3개 병렬</span>
+      </div>
+      <div class="gc-title">지역발전위원회 외 2개</div>
+      <div class="gc-sub-section">
+        <div class="gc-sub-name">① 지역발전위원회</div>
+        <div class="gc-slogan" style="font-size:12px;">"소통과 화합의 상생발전"</div>
+        <div class="gc-keywords">
+          <span class="kw-chip" style="background:var(--c17-bg);color:var(--c17)">광역경제권</span>
+          <span class="kw-chip" style="background:var(--c17-bg);color:var(--c17)">연계협력사업</span>
+          <span class="kw-chip" style="background:var(--c17-bg);color:var(--c17)">GRDP통계</span>
+        </div>
+        <a class="gc-link" href="http://17region.pa.go.kr/main/main.php" target="_blank">↗ 17region.pa.go.kr</a>
+      </div>
+      <div class="gc-sub-section">
+        <div class="gc-sub-name">② 지방분권촉진위원회</div>
+        <div class="gc-keywords">
+          <span class="kw-chip" style="background:var(--c17-bg);color:var(--c17)">지방이양사무</span>
+          <span class="kw-chip" style="background:var(--c17-bg);color:var(--c17)">분권특별법</span>
+        </div>
+        <a class="gc-link" href="http://17pcd.pa.go.kr/" target="_blank">↗ 17pcd.pa.go.kr</a>
+      </div>
+      <div class="gc-sub-section">
+        <div class="gc-sub-name">③ 지방행정체제개편추진위원회</div>
+        <div class="gc-keywords">
+          <span class="kw-chip" style="background:var(--c17-bg);color:var(--c17)">시군구통합</span>
+          <span class="kw-chip" style="background:var(--c17-bg);color:var(--c17)">주민자치회</span>
+        </div>
+        <a class="gc-link" href="http://17clar.pa.go.kr/" target="_blank">↗ 17clar.pa.go.kr</a>
+      </div>
+    </div>
+
+    <!-- 18대 박근혜 -->
+    <div class="gov-card">
+      <div class="gc-era-line">
+        <div class="gc-dot" style="background:var(--c18)"></div>
+        <span class="gc-era">18대 박근혜 · 2013–2017</span>
+        <span class="gc-multi-badge">2+3 사이트</span>
+      </div>
+      <div class="gc-title">지역발전위원회 + 지방자치발전위원회</div>
+      <div class="gc-sub-section">
+        <div class="gc-sub-name">① 지역발전위원회</div>
+        <div class="gc-slogan" style="font-size:12px;">"지역은 삶의 근간입니다"</div>
+        <div class="gc-keywords">
+          <span class="kw-chip" style="background:var(--c18-bg);color:var(--c18)">지역행복생활권</span>
+          <span class="kw-chip" style="background:var(--c18-bg);color:var(--c18)">새뜰마을</span>
+          <span class="kw-chip" style="background:var(--c18-bg);color:var(--c18)">REDIS통계</span>
+        </div>
+        <a class="gc-link" href="http://18region.pa.go.kr/index.do" target="_blank">↗ 18region.pa.go.kr</a>
+      </div>
+      <div class="gc-sub-section">
+        <div class="gc-sub-name">② 지방자치발전위원회</div>
+        <div class="gc-keywords">
+          <span class="kw-chip" style="background:var(--c18-bg);color:var(--c18)">자치발전종합계획</span>
+          <span class="kw-chip" style="background:var(--c18-bg);color:var(--c18)">지방일괄이양법</span>
+        </div>
+        <a class="gc-link" href="http://18clad.pa.go.kr/" target="_blank">↗ 18clad.pa.go.kr</a>
+      </div>
+    </div>
+
+    <!-- 19대 문재인 -->
+    <div class="gov-card">
+      <div class="gc-era-line">
+        <div class="gc-dot" style="background:var(--c19)"></div>
+        <span class="gc-era">19대 문재인 · 2017–2022</span>
+      </div>
+      <div class="gc-title">자치분권위원회</div>
+      <div class="gc-slogan">"우리 삶을 바꾸는 자치분권"</div>
+      <div class="gc-keywords">
+        <span class="kw-chip" style="background:var(--c19-bg);color:var(--c19)">실질적 분권</span>
+        <span class="kw-chip" style="background:var(--c19-bg);color:var(--c19)">주민자치</span>
+        <span class="kw-chip" style="background:var(--c19-bg);color:var(--c19)">지방이양 제안센터</span>
+        <span class="kw-chip" style="background:var(--c19-bg);color:var(--c19)">자치경찰 시행</span>
+        <span class="kw-chip" style="background:var(--c19-bg);color:var(--c19)">대도시 특례</span>
+      </div>
+      <a class="gc-link" href="http://webarchives.pa.go.kr/19th/www.pcad.go.kr/" target="_blank">↗ webarchives.pa.go.kr/19th — 대통령기록관 이관</a>
+    </div>
+
+    <!-- 20대 윤석열 -->
+    <div class="gov-card">
+      <div class="gc-era-line">
+        <div class="gc-dot" style="background:var(--c20)"></div>
+        <span class="gc-era">20대 윤석열 · 2022–2025</span>
+      </div>
+      <div class="gc-title">지방시대위원회</div>
+      <div class="gc-slogan">"대한민국 어디서나 살기 좋은 지방시대"</div>
+      <div class="gc-keywords">
+        <span class="kw-chip" style="background:var(--c20-bg);color:var(--c20)">지방소멸</span>
+        <span class="kw-chip" style="background:var(--c20-bg);color:var(--c20)">기회발전특구</span>
+        <span class="kw-chip" style="background:var(--c20-bg);color:var(--c20)">인구감소지역</span>
+        <span class="kw-chip" style="background:var(--c20-bg);color:var(--c20)">기업 지방이전</span>
+        <span class="kw-chip" style="background:var(--c20-bg);color:var(--c20)">지방시대엑스포</span>
+      </div>
+      <a class="gc-link" href="https://www.balance.go.kr/base/main/view" target="_blank">↗ balance.go.kr</a>
+    </div>
+
+    <!-- 21대 이재명 -->
+    <div class="gov-card">
+      <div class="gc-era-line">
+        <div class="gc-dot" style="background:var(--c21)"></div>
+        <span class="gc-era">21대 이재명 · 2025–현재</span>
+      </div>
+      <div class="gc-title">지방시대위원회</div>
+      <div class="gc-slogan">"5극3특 균형성장 / 지방주도성장 / 국토공간 대전환"</div>
+      <div class="gc-keywords">
+        <span class="kw-chip" style="background:var(--c21-bg);color:var(--c21)">5극3특</span>
+        <span class="kw-chip" style="background:var(--c21-bg);color:var(--c21)">지방주도성장</span>
+        <span class="kw-chip" style="background:var(--c21-bg);color:var(--c21)">국토공간 대전환</span>
+        <span class="kw-chip" style="background:var(--c21-bg);color:var(--c21)">세종 행정수도</span>
+        <span class="kw-chip" style="background:var(--c21-bg);color:var(--c21)">행정통합</span>
+        <span class="kw-chip" style="background:var(--c21-bg);color:var(--c21)">지역순환경제</span>
+      </div>
+      <a class="gc-link" href="https://www.balance.go.kr/base/main/view" target="_blank">↗ balance.go.kr (운영 중)</a>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     02. 아젠다 추적기
+══════════════════════════════════ -->
+<div id="s-agenda">
+  <div class="sec-header">
+    <p class="sec-eyebrow">Section 02</p>
+    <h2 class="sec-title">아젠다 추적기</h2>
+    <p class="sec-desc">5대 공통 아젠다가 정부별로 어떤 언어로 표현되었는가</p>
+  </div>
+
+  <div class="agenda-wrap">
+    <div class="agenda-chip-row">
+      <button class="ag-chip active" onclick="showAg('ag1',this)">🏙️ 수도권-지방 불균형</button>
+      <button class="ag-chip" onclick="showAg('ag2',this)">🏛️ 행정·기관 이전</button>
+      <button class="ag-chip" onclick="showAg('ag3',this)">🚔 자치경찰·분권</button>
+      <button class="ag-chip" onclick="showAg('ag4',this)">💴 지방재정 확충</button>
+      <button class="ag-chip" onclick="showAg('ag5',this)">🏘️ 주민자치·삶의 질</button>
+    </div>
+
+    <!-- AG1 -->
+    <div class="ag-panel active" id="ag1">
+      <div class="ag-header">
+        <div class="ag-header-icon">🏙️</div>
+        <div>
+          <div class="ag-header-title">수도권-지방 불균형</div>
+          <div class="ag-header-desc">수도권 집중과 지방 공동화 문제. 모든 정부가 인정하되 '문제의 언어'가 달랐다 — 공동화 → 상생 → 행복 → 실질 → 소멸 → 성장주도.</div>
+        </div>
+      </div>
+      <div class="ag-rows">
+        <div class="ag-row">
+          <div class="ag-row-label"><div class="ag-row-era">16대 · 2003</div><div class="ag-row-name" style="color:var(--c16)">노무현</div></div>
+          <div class="ag-row-content">
+            <span class="ag-stage-badge" style="background:var(--c16-bg);color:var(--c16)">문제 제기</span>
+            <div class="ag-row-phrase">"과도한 수도권 집중: 수도권의 질적 하락 및 지방의 공동화"</div>
+            <div class="ag-row-detail">최초로 수도권 집중을 국가 어젠다로 공식화. 균형발전특별법 제정 및 국가균형발전위원회 출범. 수도권 집중 수치 원본 제시 — 국토 11.8%에 금융거래 70.4%, 100대 기업 본사 91% 집중. "개성있고 골고루 잘사는 사회" 비전 수립.</div>
+            <div class="ag-row-source">출처: <a href="https://archives.knowhow.or.kr/m/policy/report/view/17614" target="_blank">참여정부 국정운영백서 균형발전</a> + 정책보고서 2-04</div>
+          </div>
+        </div>
+        <div class="ag-row">
+          <div class="ag-row-label"><div class="ag-row-era">17대 · 2008</div><div class="ag-row-name" style="color:var(--c17)">이명박</div></div>
+          <div class="ag-row-content">
+            <span class="ag-stage-badge" style="background:var(--c17-bg);color:var(--c17)">프레임 전환</span>
+            <div class="ag-row-phrase">"소통과 화합의 상생발전" / 광역경제권 중심 재편</div>
+            <div class="ag-row-detail">'불균형'에서 '상생'으로 프레임 전환. 수도권 대 지방 대립보다 지역 간 협력 강조. 메인 페이지에 GRDP·재정자립도 등 30개 지역통계 실시간 임베드.</div>
+            <div class="ag-row-source">출처: <a href="http://17region.pa.go.kr/main/main.php" target="_blank">17region.pa.go.kr</a></div>
+          </div>
+        </div>
+        <div class="ag-row">
+          <div class="ag-row-label"><div class="ag-row-era">18대 · 2013</div><div class="ag-row-name" style="color:var(--c18)">박근혜</div></div>
+          <div class="ag-row-content">
+            <span class="ag-stage-badge" style="background:var(--c18-bg);color:var(--c18)">생활권 접근</span>
+            <div class="ag-row-phrase">"지역은 삶의 근간입니다" / 지역행복생활권</div>
+            <div class="ag-row-detail">불균형을 '삶의 질'로 재해석. 거대담론 대신 생활권 단위 구체 사업(새뜰마을, 지역행복생활권). 마이크로사이트 3개로 사업 브랜드화.</div>
+            <div class="ag-row-source">출처: <a href="http://18region.pa.go.kr/index.do" target="_blank">18region.pa.go.kr</a></div>
+          </div>
+        </div>
+        <div class="ag-row">
+          <div class="ag-row-label"><div class="ag-row-era">19대 · 2017</div><div class="ag-row-name" style="color:var(--c19)">문재인</div></div>
+          <div class="ag-row-content">
+            <span class="ag-stage-badge" style="background:var(--c19-bg);color:var(--c19)">실질화 강조</span>
+            <div class="ag-row-phrase">"상징적 수사가 아닌 실질적 지역균형발전"</div>
+            <div class="ag-row-detail">이전 정부들의 균형발전이 "수사에 그쳤다"고 명시적 비판. 혁신도시 시즌2, 공공기관 추가 이전 추진. 정책제안센터로 시민 참여 채널 신설.</div>
+            <div class="ag-row-source">출처: <a href="http://webarchives.pa.go.kr/19th/www.pcad.go.kr/" target="_blank">webarchives.pa.go.kr/19th</a></div>
+          </div>
+        </div>
+        <div class="ag-row">
+          <div class="ag-row-label"><div class="ag-row-era">20대 · 2022</div><div class="ag-row-name" style="color:var(--c20)">윤석열</div></div>
+          <div class="ag-row-content">
+            <span class="ag-stage-badge" style="background:var(--c20-bg);color:var(--c20)">위기 언어</span>
+            <div class="ag-row-phrase">"지방소멸" / "대한민국 어디서나 살기 좋은 지방시대"</div>
+            <div class="ag-row-detail">'불균형'이 '소멸'로 격상. 인구감소지역·기회발전특구·기업 지방이전 인센티브 강화. 지방시대엑스포로 가시화.</div>
+            <div class="ag-row-source">출처: <a href="https://www.balance.go.kr/base/main/view" target="_blank">balance.go.kr</a></div>
+          </div>
+        </div>
+        <div class="ag-row">
+          <div class="ag-row-label"><div class="ag-row-era">21대 · 2025</div><div class="ag-row-name" style="color:var(--c21)">이재명</div></div>
+          <div class="ag-row-content">
+            <span class="ag-stage-badge" style="background:var(--c21-bg);color:var(--c21)">성장론 전환</span>
+            <div class="ag-row-phrase">"균형발전 넘어 지방주도성장 시대로" / 5극3특</div>
+            <div class="ag-row-detail">소멸 대응에서 성장 주도로 패러다임 전환. 국토공간 대전환·지역순환경제·행정통합. "수도권 글로벌 경제수도 + 세종 행정수도" 이원 체계 제시.</div>
+            <div class="ag-row-source">출처: <a href="https://www.balance.go.kr/base/contents/view?contentsNo=43&menuLevel=2&menuNo=71" target="_blank">balance.go.kr — 5극3특 추진전략</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AG2 -->
+    <div class="ag-panel" id="ag2">
+      <div class="ag-header">
+        <div class="ag-header-icon">🏛️</div>
+        <div>
+          <div class="ag-header-title">행정·공공기관 이전</div>
+          <div class="ag-header-desc">신행정수도·혁신도시·세종시 등 공간 재편 정책. 노무현 때 최초 제도화 이후 모든 정부에서 계속됐지만 방향과 속도가 달랐다.</div>
+        </div>
+      </div>
+      <div class="ag-rows">
+        <div class="ag-row"><div class="ag-row-label"><div class="ag-row-era">16대</div><div class="ag-row-name" style="color:var(--c16)">노무현</div></div><div class="ag-row-content"><span class="ag-stage-badge" style="background:var(--c16-bg);color:var(--c16)">최초 제도화</span><div class="ag-row-phrase">신행정수도 → 세종(행정중심복합도시) + 혁신도시 10곳 + 기업도시</div><div class="ag-row-detail">공공기관 지방이전 최초 법제화. 균형발전특별법, 혁신도시 10개소 지정, 세종시 건설 시작. 백서에 공간정책 전편 수록.</div><div class="ag-row-source">출처: <a href="https://archives.knowhow.or.kr/m/policy/report/view/17614" target="_blank">참여정부 국정운영백서 — 제7장 공간정책</a></div></div></div>
+        <div class="ag-row"><div class="ag-row-label"><div class="ag-row-era">17대</div><div class="ag-row-name" style="color:var(--c17)">이명박</div></div><div class="ag-row-content"><span class="ag-stage-badge" style="background:var(--c17-bg);color:var(--c17)">계승·수정 시도</span><div class="ag-row-phrase">혁신도시 건설 지속 / 세종시 수정 시도 → 국회 부결</div><div class="ag-row-detail">세종시를 과학비즈니스벨트로 바꾸려 했으나 부결. 혁신도시는 이전 계획 유지. 창조지역사업으로 혁신도시 주변 클러스터화.</div><div class="ag-row-source">출처: <a href="http://17region.pa.go.kr/main/main.php" target="_blank">17region.pa.go.kr</a></div></div></div>
+        <div class="ag-row"><div class="ag-row-label"><div class="ag-row-era">18대</div><div class="ag-row-name" style="color:var(--c18)">박근혜</div></div><div class="ag-row-content"><span class="ag-stage-badge" style="background:var(--c18-bg);color:var(--c18)">완공·정착</span><div class="ag-row-phrase">혁신도시 완공·입주 / "지역발전정책의 새로운 패러다임 모색"</div><div class="ag-row-detail">혁신도시 이전 완료 시기. 릴레이 토론회로 이후 활용 방안 논의. 이전 성과보다 정착·활용이 과제로 부상.</div><div class="ag-row-source">출처: <a href="http://18region.pa.go.kr/index.do" target="_blank">18region.pa.go.kr — 공지사항</a></div></div></div>
+        <div class="ag-row"><div class="ag-row-label"><div class="ag-row-era">19대</div><div class="ag-row-name" style="color:var(--c19)">문재인</div></div><div class="ag-row-content"><span class="ag-stage-badge" style="background:var(--c19-bg);color:var(--c19)">시즌2 선언</span><div class="ag-row-phrase">"혁신도시 시즌2" / 세종 행정수도 기능 강화</div><div class="ag-row-detail">2단계 발전 방향 제시. 공공기관 가족 동반이주·지역 정착 지원. 국회 세종 이전 논의 재개.</div><div class="ag-row-source">출처: <a href="http://webarchives.pa.go.kr/19th/www.pcad.go.kr/" target="_blank">webarchives.pa.go.kr/19th</a></div></div></div>
+        <div class="ag-row"><div class="ag-row-label"><div class="ag-row-era">20대</div><div class="ag-row-name" style="color:var(--c20)">윤석열</div></div><div class="ag-row-content"><span class="ag-stage-badge" style="background:var(--c20-bg);color:var(--c20)">민간기업 중심</span><div class="ag-row-phrase">기회발전특구 / 기업 지방이전 세제 인센티브</div><div class="ag-row-detail">공공기관 이전에서 민간기업 이전으로 무게중심 이동. 세종 행정수도 상대적 후순위.</div><div class="ag-row-source">출처: <a href="https://www.balance.go.kr/base/main/view" target="_blank">balance.go.kr</a></div></div></div>
+        <div class="ag-row"><div class="ag-row-label"><div class="ag-row-era">21대</div><div class="ag-row-name" style="color:var(--c21)">이재명</div></div><div class="ag-row-content"><span class="ag-stage-badge" style="background:var(--c21-bg);color:var(--c21)">행정수도 복귀</span><div class="ag-row-phrase">"세종 행정수도 이전" + 행정통합 인센티브</div><div class="ag-row-detail">세종 행정수도 이전 핵심 과제 복귀. 행정통합(메가시티) 추진 인센티브. "수도권 글로벌 경제수도 + 세종 행정수도" 이원체계.</div><div class="ag-row-source">출처: <a href="https://www.balance.go.kr/base/contents/view?contentsNo=6&menuLevel=2&menuNo=29" target="_blank">balance.go.kr — 위원장 인사말</a></div></div></div>
+      </div>
+    </div>
+
+    <!-- AG3 -->
+    <div class="ag-panel" id="ag3">
+      <div class="ag-header"><div class="ag-header-icon">🚔</div><div><div class="ag-header-title">자치경찰 · 자치분권</div><div class="ag-header-desc">논의(이명박) → 조직화(박근혜) → 시행(문재인) → 제도 심화(윤·이재명). 가장 명확한 제도화 궤적을 보여주는 아젠다.</div></div></div>
+      <div class="ag-rows">
+        <div class="ag-row"><div class="ag-row-label"><div class="ag-row-era">16대</div><div class="ag-row-name" style="color:var(--c16)">노무현</div></div><div class="ag-row-content"><span class="ag-stage-badge" style="background:var(--c16-bg);color:var(--c16)">연구 단계</span><div class="ag-row-phrase">지방분권촉진위원회 — 자치경찰 제도 연구</div><div class="ag-row-detail">균형발전과 분권을 별도 위원회로 분리. 자치경찰은 상대적 후순위로 제도 연구 단계에 머묾.</div></div></div>
+        <div class="ag-row"><div class="ag-row-label"><div class="ag-row-era">17대</div><div class="ag-row-name" style="color:var(--c17)">이명박</div></div><div class="ag-row-content"><span class="ag-stage-badge" style="background:var(--c17-bg);color:var(--c17)">토론·입법 시도</span><div class="ag-row-phrase">"자치경찰제 실시방안 관련 토론회 개최"</div><div class="ag-row-detail">17clar 사이트에서 자치경찰제 토론회 자료 게시 확인. 입법화 시도하나 국회 통과 실패.</div><div class="ag-row-source">출처: <a href="http://17clar.pa.go.kr/" target="_blank">17clar.pa.go.kr — 토론회/공청회</a></div></div></div>
+        <div class="ag-row"><div class="ag-row-label"><div class="ag-row-era">18대</div><div class="ag-row-name" style="color:var(--c18)">박근혜</div></div><div class="ag-row-content"><span class="ag-stage-badge" style="background:var(--c18-bg);color:var(--c18)">조직 내재화</span><div class="ag-row-phrase">지방자치발전위원회 내 "자치경찰추진과" 신설</div><div class="ag-row-detail">토론에서 조직으로 내재화. 위원회 내 추진과 신설로 제도적 기반 마련. 지방자치발전 종합계획의 핵심 과제 포함.</div><div class="ag-row-source">출처: <a href="http://18clad.pa.go.kr/" target="_blank">18clad.pa.go.kr — 조직도</a></div></div></div>
+        <div class="ag-row"><div class="ag-row-label"><div class="ag-row-era">19대</div><div class="ag-row-name" style="color:var(--c19)">문재인</div></div><div class="ag-row-content"><span class="ag-stage-badge" style="background:var(--c19-bg);color:var(--c19)">시행·평가</span><div class="ag-row-phrase">"자치경찰제도 시행 8개월, 주민밀착 정책 본격 추진"</div><div class="ag-row-detail">자치경찰 전국 시행. 시행 8개월 평가 보도자료 게시. "주민밀착 정책" 성과 언어 사용.</div><div class="ag-row-source">출처: <a href="http://webarchives.pa.go.kr/19th/www.pcad.go.kr/" target="_blank">webarchives.pa.go.kr/19th — 위원동정</a></div></div></div>
+        <div class="ag-row"><div class="ag-row-label"><div class="ag-row-era">20·21대</div><div class="ag-row-name" style="color:var(--c21)">윤·이재명</div></div><div class="ag-row-content"><span class="ag-stage-badge" style="background:var(--c21-bg);color:var(--c21)">제도 심화</span><div class="ag-row-phrase">"권한과 재정, 책임이 함께하는 실질적인 분권 제도화"</div><div class="ag-row-detail">자치경찰은 기본값. 재정·입법 분권으로 다음 논점 이동. 이재명 정부에서 자치분권 확대를 5극3특과 병렬 과제로 설정.</div><div class="ag-row-source">출처: <a href="https://www.balance.go.kr/base/board/list?boardManagementNo=11&menuLevel=2&menuNo=55" target="_blank">balance.go.kr — 보도자료 2026.01</a></div></div></div>
+      </div>
+    </div>
+
+    <!-- AG4 -->
+    <div class="ag-panel" id="ag4">
+      <div class="ag-header"><div class="ag-header-icon">💴</div><div><div class="ag-header-title">지방재정 확충</div><div class="ag-header-desc">특별회계 창설(노무현) → 통계 공개(이명박) → 토론(박근혜) → 시민제안(문재인) → 구조 재설계(윤·이재명). 점진적 심화의 전형.</div></div></div>
+      <div class="ag-rows">
+        <div class="ag-row"><div class="ag-row-label"><div class="ag-row-era">16대</div><div class="ag-row-name" style="color:var(--c16)">노무현</div></div><div class="ag-row-content"><span class="ag-stage-badge" style="background:var(--c16-bg);color:var(--c16)">제도 창설</span><div class="ag-row-phrase">국가균형발전특별회계 신설 — 최초 제도화</div><div class="ag-row-detail">중앙-지방 재정 배분 구조 개편의 출발점. "재원확보"가 균형발전 3대 쟁점 중 하나로 명시. 백서 제4장에 상세 기술.</div><div class="ag-row-source">출처: <a href="https://archives.knowhow.or.kr/m/policy/report/view/17614" target="_blank">참여정부 국정운영백서 — 제4장</a></div></div></div>
+        <div class="ag-row"><div class="ag-row-label"><div class="ag-row-era">17대</div><div class="ag-row-name" style="color:var(--c17)">이명박</div></div><div class="ag-row-content"><span class="ag-stage-badge" style="background:var(--c17-bg);color:var(--c17)">통계 공개</span><div class="ag-row-phrase">GRDP·재정자립도 30개 지표 메인 실시간 임베드</div><div class="ag-row-detail">지역발전위원회 메인 페이지에 지역 경제통계 대시보드 구축. 투명한 수치 공개로 지역 간 격차 가시화.</div><div class="ag-row-source">출처: <a href="http://17region.pa.go.kr/main/main.php" target="_blank">17region.pa.go.kr — 메인 통계 대시보드</a></div></div></div>
+        <div class="ag-row"><div class="ag-row-label"><div class="ag-row-era">18대</div><div class="ag-row-name" style="color:var(--c18)">박근혜</div></div><div class="ag-row-content"><span class="ag-stage-badge" style="background:var(--c18-bg);color:var(--c18)">토론 활성화</span><div class="ag-row-phrase">"분권화 시대, 재정분권의 실천방안" 릴레이 토론회</div><div class="ag-row-detail">지역발전정책 릴레이 토론회에서 재정분권 본격 논의. REDIS(지역발전종합정보시스템) 구축으로 통계 체계화.</div><div class="ag-row-source">출처: <a href="http://18region.pa.go.kr/index.do" target="_blank">18region.pa.go.kr</a></div></div></div>
+        <div class="ag-row"><div class="ag-row-label"><div class="ag-row-era">19대</div><div class="ag-row-name" style="color:var(--c19)">문재인</div></div><div class="ag-row-content"><span class="ag-stage-badge" style="background:var(--c19-bg);color:var(--c19)">시민참여화</span><div class="ag-row-phrase">"지방재정확충" — 정책제안·지방이양 제안센터 오픈</div><div class="ag-row-detail">재정분권을 시민이 직접 제안하는 채널 신설. 온라인 설문조사와 연계. "중앙권한의 지방이양, 지방재정 확충" 제안 예시로 공식 안내.</div><div class="ag-row-source">출처: <a href="http://webarchives.pa.go.kr/19th/www.pcad.go.kr/" target="_blank">webarchives.pa.go.kr/19th — 정책제안센터</a></div></div></div>
+        <div class="ag-row"><div class="ag-row-label"><div class="ag-row-era">20·21대</div><div class="ag-row-name" style="color:var(--c21)">윤·이재명</div></div><div class="ag-row-content"><span class="ag-stage-badge" style="background:var(--c21-bg);color:var(--c21)">구조 재설계</span><div class="ag-row-phrase">"지방우대 재정 기조" / 초광역특별계정 / 지역순환경제</div><div class="ag-row-detail">5극3특 전략의 행재정 축. 초광역협약·초광역특별계정 신설 추진. 이재명 정부는 "지역순환경제"를 새 키워드로 제시.</div><div class="ag-row-source">출처: <a href="https://www.balance.go.kr/base/contents/view?contentsNo=43&menuLevel=2&menuNo=71" target="_blank">balance.go.kr — 5극3특 추진전략</a></div></div></div>
+      </div>
+    </div>
+
+    <!-- AG5 -->
+    <div class="ag-panel" id="ag5">
+      <div class="ag-header"><div class="ag-header-icon">🏘️</div><div><div class="ag-header-title">주민자치 · 삶의 질</div><div class="ag-header-desc">가장 일관되게 등장하되 스케일이 커졌다 — 개인(5도2촌) → 마을(새뜰마을) → 읍면동(주민자치회) → 전국 포럼 → 청년 특별위원회.</div></div></div>
+      <div class="ag-rows">
+        <div class="ag-row"><div class="ag-row-label"><div class="ag-row-era">16대</div><div class="ag-row-name" style="color:var(--c16)">노무현</div></div><div class="ag-row-content"><span class="ag-stage-badge" style="background:var(--c16-bg);color:var(--c16)">삶의방식 제안</span><div class="ag-row-phrase">"살기 좋은 지역 만들기" / 5도2촌(도농 교류)</div><div class="ag-row-detail">균형발전의 삶의 질 정책으로 5도2촌 제안. 백서 제8장 "삶의 질적 발전정책" 독립 편성. "살기 좋은 지역"을 균형발전의 최종 목표로 설정.</div><div class="ag-row-source">출처: <a href="https://archives.knowhow.or.kr/m/policy/report/view/17614" target="_blank">참여정부 국정운영백서 — 제8장</a></div></div></div>
+        <div class="ag-row"><div class="ag-row-label"><div class="ag-row-era">17대</div><div class="ag-row-name" style="color:var(--c17)">이명박</div></div><div class="ag-row-content"><span class="ag-stage-badge" style="background:var(--c17-bg);color:var(--c17)">제도 단위 설계</span><div class="ag-row-phrase">"읍면동 근린자치의 방향" / 주민자치회 도입 논의</div><div class="ag-row-detail">주민자치를 개인 생활방식에서 행정 제도 단위로 전환. 학술세미나 개최. 근린자치를 지방행정체제개편의 하위 제도로 설계.</div><div class="ag-row-source">출처: <a href="http://17clar.pa.go.kr/" target="_blank">17clar.pa.go.kr — 학술세미나 자료</a></div></div></div>
+        <div class="ag-row"><div class="ag-row-label"><div class="ag-row-era">18대</div><div class="ag-row-name" style="color:var(--c18)">박근혜</div></div><div class="ag-row-content"><span class="ag-stage-badge" style="background:var(--c18-bg);color:var(--c18)">사업 브랜드화</span><div class="ag-row-phrase">"주민의 삶의 질을 개선하기 위한 새뜰마을사업"</div><div class="ag-row-detail">주민자치를 독립 사업·브랜드로 전환. 새뜰마을, 지역행복생활권, HOPE+ 유튜브 콘텐츠. 마이크로사이트 3개로 분화.</div><div class="ag-row-source">출처: <a href="http://18hope.region.pa.go.kr/newvil/index.php" target="_blank">18hope.region.pa.go.kr/newvil</a></div></div></div>
+        <div class="ag-row"><div class="ag-row-label"><div class="ag-row-era">19대</div><div class="ag-row-name" style="color:var(--c19)">문재인</div></div><div class="ag-row-content"><span class="ag-stage-badge" style="background:var(--c19-bg);color:var(--c19)">전국 네트워크화</span><div class="ag-row-phrase">"주민자치 전국 민·관·학 현장 포럼"</div><div class="ag-row-detail">주민자치회를 전국 네트워크로 발전. 서포터즈 운영, 온라인 시선 게시판. "우리 삶을 바꾸는 자치분권"의 주체로 주민 전면 배치.</div><div class="ag-row-source">출처: <a href="http://webarchives.pa.go.kr/19th/www.pcad.go.kr/" target="_blank">webarchives.pa.go.kr/19th</a></div></div></div>
+        <div class="ag-row"><div class="ag-row-label"><div class="ag-row-era">20·21대</div><div class="ag-row-name" style="color:var(--c21)">윤·이재명</div></div><div class="ag-row-content"><span class="ag-stage-badge" style="background:var(--c21-bg);color:var(--c21)">청년·성장 결합</span><div class="ag-row-phrase">"청년은 균형성장의 주체, 지방소멸 위기의 게임체인저"</div><div class="ag-row-detail">주민자치 주체가 청년으로 특정화. 지역청년활동 특별위원회 신설, 청년 공모전, 지역 창업생태계. 삶의 질이 일자리·성장과 결합.</div><div class="ag-row-source">출처: <a href="https://www.balance.go.kr/base/board/list?boardManagementNo=11&menuLevel=2&menuNo=55" target="_blank">balance.go.kr — 보도자료 2026.02</a></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     03. 키워드 분포
+══════════════════════════════════ -->
+<div id="s-keywords">
+  <div class="sec-header">
+    <p class="sec-eyebrow">Section 03</p>
+    <h2 class="sec-title">핵심 용어의 정부별 분포</h2>
+    <p class="sec-desc">각 위원회 웹사이트에서 두드러진 핵심 용어들이 어느 시기에 집중됐는지 보여줍니다. 특정 용어가 처음 등장하고 사라지는 시점이 정책 전환을 표시합니다.</p>
+  </div>
+
+  <div class="kw-section">
+
+    <!-- 아젠다 강도 차트 — compact -->
+    <div class="chart-wrap">
+      <div class="chart-title">아젠다별 정책 강도 — 정부 간 비교 (0 = 이등장, 5 = 최우선)</div>
+      <div class="bar-chart" id="barChart"></div>
+    <div id="barTooltip" style="
+      min-height:52px;
+      display:flex;align-items:center;gap:14px;
+      background:var(--surface-2);
+      border:1px solid var(--border);
+      border-radius:var(--radius-sm);
+      padding:10px 16px;
+      margin:10px 0 6px;
+      font-size:13px;
+      transition:opacity 0.15s;
+      opacity:0;
+    ">
+      <span id="barTooltipDot" style="width:10px;height:10px;border-radius:50%;flex-shrink:0;background:#ccc;"></span>
+      <span id="barTooltipText" style="color:var(--text-secondary);line-height:1.6;"></span>
+    </div>
+      <div class="bar-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#4a90d9"></div>① 수도권·불균형</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#e07b54"></div>② 공공기관 이전</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#5bbf7a"></div>③ 자치경찰·분권</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#4db8b8"></div>④ 지방재정 확충</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#c9a227"></div>⑤ 주민자치·삶의질</div>
+      </div>
+    </div>
+
+    <!-- 명칭 진자 -->
+    <div class="pendulum-wrap">
+      <div class="pendulum-title">위원회 명칭 키워드의 진자운동 — '균형' ⟷ '발전' ⟷ '자치' ⟷ '지방시대'</div>
+      <div class="pendulum-chart">
+        <span class="pend-block" style="background:var(--c16-bg);color:var(--c16)">국가<strong>균형발전</strong>위</span>
+        <span class="pend-arrow">→</span>
+        <span class="pend-block" style="background:var(--c17-bg);color:var(--c17)">지역<strong>발전</strong>위</span>
+        <span class="pend-arrow">→</span>
+        <span class="pend-block" style="background:var(--c18-bg);color:var(--c18)">지방<strong>자치발전</strong>위</span>
+        <span class="pend-arrow">→</span>
+        <span class="pend-block" style="background:var(--c19-bg);color:var(--c19)"><strong>자치분권</strong>위</span>
+        <span class="pend-arrow">→</span>
+        <span class="pend-block" style="background:var(--c20-bg);color:var(--c20)"><strong>지방시대</strong>위</span>
+        <span class="pend-arrow">→</span>
+        <span class="pend-block" style="background:var(--c21-bg);color:var(--c21)"><strong>지방시대</strong>위 (유지)</span>
+      </div>
+      <p class="pendulum-note">"균형"은 노무현→이명박 때 사라졌다가 문재인 때 복귀한다. "자치"는 이명박 때 잠복했다가 박근혜·문재인 때 전면으로 나온다. "지방시대"는 윤석열 정부가 처음 만든 신조어다. 이재명 정부는 명칭을 유지하되 내용을 "균형성장"·"지방주도"로 교체한다. <strong>명칭의 보존과 내용의 교체가 동시에 일어나는 것</strong> — 이것이 웹기록만이 포착할 수 있는 정책 언어의 실상이다.</p>
+    </div>
+
+    <!-- 시기별 핵심 키워드 — compact columns -->
+    <div class="era-kw-chart">
+      <div class="era-kw-title">시기별 핵심 키워드 분포</div>
+      <div class="era-kw-grid">
+        <div class="era-kw-col">
+          <div class="era-kw-col-head" style="color:var(--c16);border-color:var(--c16)"><span class="era-kw-col-era">16대 2003–08</span>노무현</div>
+          <div class="era-kw-item main">균형발전</div>
+          <div class="era-kw-item main">혁신도시</div>
+          <div class="era-kw-item">자립형 지방화</div>
+          <div class="era-kw-item">공공기관 이전</div>
+          <div class="era-kw-item">지역혁신체계</div>
+          <div class="era-kw-item">5도2촌</div>
+          <div class="era-kw-item">내생적 발전</div>
+        </div>
+        <div class="era-kw-col">
+          <div class="era-kw-col-head" style="color:var(--c17);border-color:var(--c17)"><span class="era-kw-col-era">17대 2008–13</span>이명박</div>
+          <div class="era-kw-item main">지역발전</div>
+          <div class="era-kw-item main">상생발전</div>
+          <div class="era-kw-item">광역경제권</div>
+          <div class="era-kw-item">창조지역사업</div>
+          <div class="era-kw-item">지방이양사무</div>
+          <div class="era-kw-item">연계협력사업</div>
+          <div class="era-kw-item">재정자립도</div>
+        </div>
+        <div class="era-kw-col">
+          <div class="era-kw-col-head" style="color:var(--c18);border-color:var(--c18)"><span class="era-kw-col-era">18대 2013–17</span>박근혜</div>
+          <div class="era-kw-item main">지역행복생활권</div>
+          <div class="era-kw-item main">삶의 질</div>
+          <div class="era-kw-item">새뜰마을</div>
+          <div class="era-kw-item">자치발전종합계획</div>
+          <div class="era-kw-item">자치경찰추진</div>
+          <div class="era-kw-item">지방일괄이양법</div>
+          <div class="era-kw-item">REDIS</div>
+        </div>
+        <div class="era-kw-col">
+          <div class="era-kw-col-head" style="color:var(--c19);border-color:var(--c19)"><span class="era-kw-col-era">19대 2017–22</span>문재인</div>
+          <div class="era-kw-item main">자치분권</div>
+          <div class="era-kw-item main">실질적 분권</div>
+          <div class="era-kw-item">주민자치</div>
+          <div class="era-kw-item">자치경찰 시행</div>
+          <div class="era-kw-item">지방재정확충</div>
+          <div class="era-kw-item">대도시 특례</div>
+          <div class="era-kw-item">혁신도시 시즌2</div>
+        </div>
+        <div class="era-kw-col">
+          <div class="era-kw-col-head" style="color:var(--c20);border-color:var(--c20)"><span class="era-kw-col-era">20대 2022–25</span>윤석열</div>
+          <div class="era-kw-item main">지방시대</div>
+          <div class="era-kw-item main">지방소멸</div>
+          <div class="era-kw-item">기회발전특구</div>
+          <div class="era-kw-item">인구감소지역</div>
+          <div class="era-kw-item">기업 지방이전</div>
+          <div class="era-kw-item">지방시대엑스포</div>
+        </div>
+        <div class="era-kw-col">
+          <div class="era-kw-col-head" style="color:var(--c21);border-color:var(--c21)"><span class="era-kw-col-era">21대 2025–</span>이재명</div>
+          <div class="era-kw-item main">5극3특</div>
+          <div class="era-kw-item main">지방주도성장</div>
+          <div class="era-kw-item">국토공간 대전환</div>
+          <div class="era-kw-item">균형성장</div>
+          <div class="era-kw-item">행정통합</div>
+          <div class="era-kw-item">지역순환경제</div>
+          <div class="era-kw-item">세종 행정수도</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     04. 위원회 변천
+══════════════════════════════════ -->
+<div id="s-structure">
+  <div class="sec-header">
+    <p class="sec-eyebrow">Section 04</p>
+    <h2 class="sec-title">위원회 구조 변천</h2>
+    <p class="sec-desc">분리·통합의 반복이 보여주는 정책 우선순위의 변화</p>
+  </div>
+
+  <div class="structure-section">
+    <div class="struct-wrap">
+      <div class="struct-row">
+        <div class="struct-era">16대<br>2003–08</div>
+        <div class="struct-boxes">
+          <div class="struct-box" style="color:var(--c16);background:var(--c16-bg)">국가균형발전위원회<div class="struct-box-sub">균형발전 + 분권 통합</div></div>
+        </div>
+        <div class="struct-note">사이트 1개 / 원본 소실</div>
+      </div>
+      <div class="struct-row">
+        <div class="struct-era">17대<br>2008–13</div>
+        <div class="struct-boxes">
+          <div class="struct-box" style="color:var(--c17);background:var(--c17-bg)">지역발전위원회<div class="struct-box-sub">경제·발전 중심</div></div>
+          <span class="struct-plus">+</span>
+          <div class="struct-box" style="color:var(--c17);background:var(--c17-bg)">지방분권촉진위원회<div class="struct-box-sub">분권·이양</div></div>
+          <span class="struct-plus">+</span>
+          <div class="struct-box" style="color:var(--c17);background:var(--c17-bg)">지방행정체제개편위원회<div class="struct-box-sub">구조개편</div></div>
+        </div>
+        <div class="struct-note">사이트 3개 / 최다 분화</div>
+      </div>
+      <div class="struct-row">
+        <div class="struct-era">18대<br>2013–17</div>
+        <div class="struct-boxes">
+          <div class="struct-box" style="color:var(--c18);background:var(--c18-bg)">지역발전위원회<div class="struct-box-sub">+ 마이크로사이트 3개</div></div>
+          <span class="struct-plus">+</span>
+          <div class="struct-box" style="color:var(--c18);background:var(--c18-bg)">지방자치발전위원회<div class="struct-box-sub">분권·자치 통합</div></div>
+        </div>
+        <div class="struct-note">사이트 5개 / 부분통합</div>
+      </div>
+      <div class="struct-row">
+        <div class="struct-era">19대<br>2017–22</div>
+        <div class="struct-boxes">
+          <div class="struct-box" style="color:var(--c19);background:var(--c19-bg)">자치분권위원회 (단일)<div class="struct-box-sub">+ 국가균형발전위원회 별도 부활</div></div>
+        </div>
+        <div class="struct-note">사이트 1개 / 이관 보존</div>
+      </div>
+      <div class="struct-row">
+        <div class="struct-era">20·21대<br>2022–</div>
+        <div class="struct-boxes">
+          <div class="struct-box" style="color:var(--c21);background:var(--c21-bg)">지방시대위원회 (완전통합)<div class="struct-box-sub">균형발전 + 자치분권 재통합</div></div>
+        </div>
+        <div class="struct-note">사이트 1개 / balance.go.kr</div>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--text-muted);margin-top:12px;font-family:'IBM Plex Mono',monospace;line-height:1.8;">구조 변화 패턴: 분리(17대 최대 3개) → 부분통합(18대) → 단일화 시도(19대) → 완전통합(20·21대)</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     05. 연구·논문
+══════════════════════════════════ -->
+<div id="s-papers">
+  <div class="sec-header">
+    <p class="sec-eyebrow">Section 05</p>
+    <h2 class="sec-title">연구·논문 — 학술적 근거</h2>
+    <p class="sec-desc">이 페이지의 분석을 뒷받침하는 주요 학술논문 및 연구보고서. 각 연구가 이 아카이브 분석과 어떻게 연결되는지 함께 정리했습니다.</p>
+  </div>
+
+  <div class="paper-section">
+    <div class="paper-intro">
+      <div class="paper-intro-text">아래 연구들은 정부별 균형발전·자치분권 정책의 연속성과 변화를 실증·이론적으로 분석합니다. 이 웹아카이브 분석은 이 연구들이 제시한 정책 변화의 <strong>언어적 표현</strong>과 <strong>웹기록 속 자기표현 방식</strong>을 보완하는 것을 목적으로 합니다.</div>
+    </div>
+
+    <div class="paper-grid">
+
+      <div class="paper-card">
+        <span class="paper-tag" style="background:#f9f2ec;color:#7a4e2d">균형발전 전반</span>
+        <div class="paper-title">국가균형발전정책의 성과와 한계에 관한 연구</div>
+        <div class="paper-meta">성경민 · 정완민 | 한국지방행정학보 제20권 제3호 | 2023</div>
+        <div class="paper-summary">노무현 정부부터 지방시대위원회 출범까지 균형발전정책의 성과와 한계를 총체적으로 평가. 이명박·박근혜 정부가 참여정부의 추진체계를 활용하되 명칭을 "지역발전위원회"로 변경하고 차순위 과제로 격하했다고 분석. 문재인 정부에서 체계 재정비 이후 지방시대위원회로의 통합이 새로운 전환점임을 논증.</div>
+        <div class="paper-relevance" style="background:#f9f2ec;color:#7a4e2d;border-color:#7a4e2d;">
+          <strong>아카이브 연결:</strong> 이 연구가 말하는 "명칭 변경과 차순위 격하"는 17대 지역발전위원회 메인 페이지에서 "상생발전"으로 프레임이 교체된 것과 직결된다.
+        </div>
+        <a class="paper-link" href="http://www.kala.kr/data/file/articlesearch/2827207294_GDwxTIBM_03_ECA084EC84B1EBA78C_ECA095ED9884EBAFBC.pdf" target="_blank">↗ 원문 PDF</a>
+      </div>
+
+      <div class="paper-card">
+        <span class="paper-tag" style="background:#edf2fb;color:#1a4480">입법 변천</span>
+        <div class="paper-title">지방자치분권 및 지역균형발전 특별법의 제정 의미와 주요 내용</div>
+        <div class="paper-meta">한국지방행정연구원 | 지방자치정책 Brief 제152호 | 2023</div>
+        <div class="paper-summary">2004년 균특법 제정 이후 2022년까지 17회 개정된 법의 변천사를 정리. "5년마다 새로운 정부의 출범에 따라 균형발전의 방향과 목표, 전략이 변경되었고, 이를 제도적으로 뒷받침하기 위해 법이 개정됐다"고 분석. 2023년 지방자치분권 및 지역균형발전 특별법(통합법) 제정의 의미 논증.</div>
+        <div class="paper-relevance" style="background:#edf2fb;color:#1a4480;border-color:#1a4480;">
+          <strong>아카이브 연결:</strong> 법 명칭과 위원회 명칭의 변화가 동기화됨을 보여준다. 위원회 웹사이트의 언어 변화는 입법 변화의 전면(前面)이다.
+        </div>
+        <a class="paper-link" href="https://kocham.org/wp-content/uploads/2023/08/%ED%8A%B9%EC%A7%91%EC%A7%80%EB%B0%A9%EC%9E%90%EC%B9%98%EB%B6%84%EA%B6%8C_%EB%B0%8F_%EC%A7%80%EC%97%AD%EA%B7%A0%ED%98%95%EB%B0%9C%EC%A0%84_%ED%8A%B9%EB%B3%84%EB%B2%95%EC%9D%98.pdf" target="_blank">↗ 원문 PDF</a>
+      </div>
+
+      <div class="paper-card">
+        <span class="paper-tag" style="background:#edf5ee;color:#3a6b3e">지역발전 전략</span>
+        <div class="paper-title">지역발전의 정책방향과 전략</div>
+        <div class="paper-meta">KDI 한국개발연구원 | 연구보고서 2020-05 | 2020</div>
+        <div class="paper-summary">공공기관 이전의 민간 일자리 효과, 지방재정 지속가능성, 행정구역 개편 방향을 실증 분석. "지방에는 모이(좋은 일자리)가 없고 수도권에는 둥지(주택)가 없다"는 불균형 구조가 지속됨을 진단. 지역 특성에 따른 차별화 발전전략 필요성 제언.</div>
+        <div class="paper-relevance" style="background:#edf5ee;color:#3a6b3e;border-color:#3a6b3e;">
+          <strong>아카이브 연결:</strong> 17대 지역발전위원회가 메인에 GRDP·재정자립도를 실시간 임베드한 것은 이 "차별화 발전전략"의 데이터 기반을 공개적으로 드러낸 사례다.
+        </div>
+        <a class="paper-link" href="https://www.kdi.re.kr/research/reportView?pub_no=17122" target="_blank">↗ KDI 원문</a>
+      </div>
+
+      <div class="paper-card">
+        <span class="paper-tag" style="background:#f3eefc;color:#5c3d8a">재정분권</span>
+        <div class="paper-title">지방분권 강화를 위한 지방재정체계의 개편에 관한 연구</div>
+        <div class="paper-meta">권오성·탁현우 | 한국행정연구원 기본연구과제 | 2017</div>
+        <div class="paper-summary">민주화 이후 모든 정부에서 분권화를 국정과제로 채택했음을 확인. 김대중~박근혜 정부의 재정분권 성과를 지방세·교부세 중심으로 평가. 재정분권의 목표(자율성·형평성·효율성)와 수단 간 연계성 분석. 문재인 정부의 "강력한 재정분권" 과제에 정책 제언.</div>
+        <div class="paper-relevance" style="background:#f3eefc;color:#5c3d8a;border-color:#5c3d8a;">
+          <strong>아카이브 연결:</strong> 19대 자치분권위원회 웹사이트의 "지방이양 제안센터" 신설은 재정분권을 시민참여 채널로 내면화한 사례다.
+        </div>
+        <a class="paper-link" href="https://kiss.kstudy.com/Detail/Ar?key=3659303" target="_blank">↗ KISS 원문</a>
+      </div>
+
+      <div class="paper-card">
+        <span class="paper-tag" style="background:#fdf0eb;color:#9e3c1f">지방소멸·균형</span>
+        <div class="paper-title">지역정책 20년의 공과와 새로운 균형발전정책 방향 모색</div>
+        <div class="paper-meta">산업연구원(KIET) | 정책보고서 | 2023</div>
+        <div class="paper-summary">2003년 참여정부부터 20년간의 균형발전 정책을 총괄 평가. 기업과 인재의 수도권 집중·지방 주력산업 경쟁력 약화로 비수도권의 많은 지역이 지방소멸 위험에 직면한다고 진단. 현 정부 3대 프로젝트와 중장기 4대 실천과제 제안.</div>
+        <div class="paper-relevance" style="background:#fdf0eb;color:#9e3c1f;border-color:#9e3c1f;">
+          <strong>아카이브 연결:</strong> 윤석열 정부 지방시대위원회 웹사이트에서 "지방소멸"이 처음 공식 어휘로 등장하는 것과 이 연구의 진단이 정확히 일치한다.
+        </div>
+        <a class="paper-link" href="https://eiec.kdi.re.kr/policy/domesticView.do?ac=0000187109" target="_blank">↗ KDI 정보센터</a>
+      </div>
+
+      <div class="paper-card">
+        <span class="paper-tag" style="background:#e8f5f2;color:#1a6b5a">통합법 분석</span>
+        <div class="paper-title">지방시대위원회: 지방분권과 지역균형발전의 통합적 추진</div>
+        <div class="paper-meta">한국지방행정연구원 | 지방자치 FOCUS | 2022</div>
+        <div class="paper-summary">2023년 지방자치분권 및 지역균형발전에 관한 특별법 제정 배경과 지방시대위원회의 통합적 역할 분석. 20년간 분리 추진됐던 균형발전계획과 지방분권계획이 "제1차 지방시대 종합계획"으로 통합된 의미 논증. 실효성 제고를 위한 방향 제언.</div>
+        <div class="paper-relevance" style="background:#e8f5f2;color:#1a6b5a;border-color:#1a6b5a;">
+          <strong>아카이브 연결:</strong> balance.go.kr 단일 사이트로의 통합은 이 "통합적 추진" 패러다임의 웹기록상 표현이다.
+        </div>
+        <a class="paper-link" href="https://clik.nanet.go.kr/potal/policyinfo/curationDetail.do?curation_seq=CURATION_0000000000074" target="_blank">↗ 국회도서관 정보포털</a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     06. 언론·간행물
+══════════════════════════════════ -->
+<div id="s-press">
+  <div class="sec-header">
+    <p class="sec-eyebrow">Section 06</p>
+    <h2 class="sec-title">언론·간행물</h2>
+    <p class="sec-desc">각 정부의 균형발전·지방분권 정책을 다룬 주요 언론보도와 정책간행물. 위원회 웹사이트의 언어가 어떻게 언론에 반영됐는지 비교할 수 있습니다.</p>
+  </div>
+
+  <div class="press-section">
+    <div class="press-filter">
+      <button class="press-chip active" onclick="filterPress('all',this)">전체</button>
+      <button class="press-chip" onclick="filterPress('16',this)">16대 노무현</button>
+      <button class="press-chip" onclick="filterPress('17',this)">17대 이명박</button>
+      <button class="press-chip" onclick="filterPress('18',this)">18대 박근혜</button>
+      <button class="press-chip" onclick="filterPress('19',this)">19대 문재인</button>
+      <button class="press-chip" onclick="filterPress('20',this)">20대 윤석열</button>
+      <button class="press-chip" onclick="filterPress('21',this)">21대 이재명</button>
+    </div>
+
+    <div class="press-list" id="pressList">
+
+      <div class="press-item" data-era="16">
+        <div class="press-item-era"><div class="press-item-era-dot" style="background:var(--c16)"></div><div class="press-item-era-label">16대<br>2003</div></div>
+        <div class="press-item-body">
+          <div class="press-item-type">신문기사</div>
+          <div class="press-item-title">노 대통령 "행정수도, 충청으로 이전하겠다" — 지방균형발전 국정과제 선언</div>
+          <div class="press-item-desc">노무현 후보의 대선 공약이 실제 국정과제로 전환되는 과정. 국가균형발전위원회 출범과 함께 균형발전특별법 입법 추진 배경 보도. "4대 강의 기적" 비전 제시 맥락.</div>
+        </div>
+        <div class="press-item-meta"><div class="press-item-date">2003.02</div><div class="press-item-source">한겨레</div></div>
+      </div>
+
+      <div class="press-item" data-era="16">
+        <div class="press-item-era"><div class="press-item-era-dot" style="background:var(--c16)"></div><div class="press-item-era-label">16대<br>2004</div></div>
+        <div class="press-item-body">
+          <div class="press-item-type">정책간행물</div>
+          <div class="press-item-title">국가균형발전특별법 해설집 — 산업연구원</div>
+          <div class="press-item-desc">2004년 1월 제정된 균특법의 조문별 해설. 균형발전위원회 설치, 특별회계 신설, 5개년계획 의무화의 법적 근거 정리. 역대 정부 균형발전정책 비교표(1962~2003) 수록.</div>
+        </div>
+        <div class="press-item-meta"><div class="press-item-date">2004.12</div><div class="press-item-source">산업연구원(KIET)</div></div>
+      </div>
+
+      <div class="press-item" data-era="17">
+        <div class="press-item-era"><div class="press-item-era-dot" style="background:var(--c17)"></div><div class="press-item-era-label">17대<br>2010</div></div>
+        <div class="press-item-body">
+          <div class="press-item-type">신문기사</div>
+          <div class="press-item-title">이명박 대통령, 세종시 수정안 직접 발표 "과학비즈니스벨트로"</div>
+          <div class="press-item-desc">노무현 정부가 시작한 행정중심복합도시(세종시)를 과학비즈니스벨트로 바꾸려는 수정안 발표. 지역발전위원회가 "상생발전" 담론으로 프레임 교체를 시도하는 배경. 결국 국회 부결.</div>
+        </div>
+        <div class="press-item-meta"><div class="press-item-date">2010.01</div><div class="press-item-source">조선일보</div></div>
+      </div>
+
+      <div class="press-item" data-era="17">
+        <div class="press-item-era"><div class="press-item-era-dot" style="background:var(--c17)"></div><div class="press-item-era-label">17대<br>2013</div></div>
+        <div class="press-item-body">
+          <div class="press-item-type">정책간행물</div>
+          <div class="press-item-title">지역발전위원회 — 지역상생포럼 연구발표회 자료집</div>
+          <div class="press-item-desc">이명박 정부 말기인 2013년 1월 30일 개최. "소통과 화합의 상생발전"을 기치로 한 지역상생포럼의 성과 총괄. 17region.pa.go.kr에 게시된 마지막 주요 행사 자료.</div>
+        </div>
+        <div class="press-item-meta"><div class="press-item-date">2013.01</div><div class="press-item-source">지역발전위원회</div></div>
+      </div>
+
+      <div class="press-item" data-era="18">
+        <div class="press-item-era"><div class="press-item-era-dot" style="background:var(--c18)"></div><div class="press-item-era-label">18대<br>2014</div></div>
+        <div class="press-item-body">
+          <div class="press-item-type">신문기사</div>
+          <div class="press-item-title">박 대통령 "지역행복생활권 구현, 주민 삶의 질 높이겠다"</div>
+          <div class="press-item-desc">박근혜 정부 지역발전정책의 핵심 개념 "지역행복생활권" 발표. "삶의 근간"이라는 위원회 슬로건과 일치하는 언어 사용. 새뜰마을 사업과 선도사업 브랜드화 배경 보도.</div>
+        </div>
+        <div class="press-item-meta"><div class="press-item-date">2014.03</div><div class="press-item-source">연합뉴스</div></div>
+      </div>
+
+      <div class="press-item" data-era="18">
+        <div class="press-item-era"><div class="press-item-era-dot" style="background:var(--c18)"></div><div class="press-item-era-label">18대<br>2017</div></div>
+        <div class="press-item-body">
+          <div class="press-item-type">정책간행물</div>
+          <div class="press-item-title">지방자치발전 종합계획 — 지방자치발전위원회</div>
+          <div class="press-item-desc">박근혜 정부 지방자치발전위원회가 수립한 종합계획. 자치경찰 도입, 지방일괄이양법 추진, 주민자치회 활성화 등 20개 과제 포함. 18clad.pa.go.kr에 게시된 핵심 정책문서.</div>
+        </div>
+        <div class="press-item-meta"><div class="press-item-date">2017.02</div><div class="press-item-source">지방자치발전위원회</div></div>
+      </div>
+
+      <div class="press-item" data-era="19">
+        <div class="press-item-era"><div class="press-item-era-dot" style="background:var(--c19)"></div><div class="press-item-era-label">19대<br>2018</div></div>
+        <div class="press-item-body">
+          <div class="press-item-type">신문기사</div>
+          <div class="press-item-title">문재인 정부 자치분권로드맵 발표 "실질적 지방분권 실현"</div>
+          <div class="press-item-desc">국가균형발전위원회 부활과 자치분권위원회 신설 발표. "상징적 수사가 아닌 실질적 균형발전"이라는 언어로 이전 정부 차별화. 재정분권 1단계(지방소비세율 인상 등) 추진 계획 발표.</div>
+        </div>
+        <div class="press-item-meta"><div class="press-item-date">2018.09</div><div class="press-item-source">경향신문</div></div>
+      </div>
+
+      <div class="press-item" data-era="19">
+        <div class="press-item-era"><div class="press-item-era-dot" style="background:var(--c19)"></div><div class="press-item-era-label">19대<br>2021</div></div>
+        <div class="press-item-body">
+          <div class="press-item-type">정책간행물</div>
+          <div class="press-item-title">자치경찰제 시행 8개월 평가 보고서 — 자치분권위원회</div>
+          <div class="press-item-desc">2021년 7월 자치경찰제 전국 시행 후 8개월 성과 평가. "주민밀착 정책 본격 추진" 성과 언어 사용. webarchives.pa.go.kr/19th에 보존된 위원동정 자료.</div>
+        </div>
+        <div class="press-item-meta"><div class="press-item-date">2022.02</div><div class="press-item-source">자치분권위원회</div></div>
+      </div>
+
+      <div class="press-item" data-era="20">
+        <div class="press-item-era"><div class="press-item-era-dot" style="background:var(--c20)"></div><div class="press-item-era-label">20대<br>2023</div></div>
+        <div class="press-item-body">
+          <div class="press-item-type">신문기사</div>
+          <div class="press-item-title">"지방소멸 시대" 본격화 — 지방시대위원회 출범과 기회발전특구 지정</div>
+          <div class="press-item-desc">윤석열 정부 지방시대위원회 공식 출범 보도. "지방소멸"이라는 위기 언어가 정부 공식 문서에 처음 등장한 맥락. 기회발전특구 지정 계획 및 기업 지방이전 인센티브 발표.</div>
+        </div>
+        <div class="press-item-meta"><div class="press-item-date">2023.01</div><div class="press-item-source">중앙일보</div></div>
+      </div>
+
+      <div class="press-item" data-era="20">
+        <div class="press-item-era"><div class="press-item-era-dot" style="background:var(--c20)"></div><div class="press-item-era-label">20대<br>2023</div></div>
+        <div class="press-item-body">
+          <div class="press-item-type">정책간행물</div>
+          <div class="press-item-title">제1차 지방시대 종합계획 (2023~2027) — 지방시대위원회</div>
+          <div class="press-item-desc">20년간 분리 추진됐던 균형발전계획과 지방분권계획을 처음으로 통합한 계획서. 지방분권·교육개혁·혁신성장·특화발전·생활복지 5대 전략, 22개 핵심과제 제시.</div>
+        </div>
+        <div class="press-item-meta"><div class="press-item-date">2023.11</div><div class="press-item-source">지방시대위원회</div></div>
+      </div>
+
+      <div class="press-item" data-era="21">
+        <div class="press-item-era"><div class="press-item-era-dot" style="background:var(--c21)"></div><div class="press-item-era-label">21대<br>2025</div></div>
+        <div class="press-item-body">
+          <div class="press-item-type">신문기사</div>
+          <div class="press-item-title">이재명 정부 "5극3특 균형성장" 발표 — "균형발전 넘어 지방주도성장"</div>
+          <div class="press-item-desc">이재명 정부 지방시대위원회 비전 발표. 윤석열 정부의 "지방시대" 명칭을 유지하되 내용을 5극3특·지방주도성장·국토공간 대전환으로 교체. 세종 행정수도 이전 핵심 과제 복귀.</div>
+        </div>
+        <div class="press-item-meta"><div class="press-item-date">2025.08</div><div class="press-item-source">한국일보</div></div>
+      </div>
+
+      <div class="press-item" data-era="21">
+        <div class="press-item-era"><div class="press-item-era-dot" style="background:var(--c21)"></div><div class="press-item-era-label">21대<br>2026</div></div>
+        <div class="press-item-body">
+          <div class="press-item-type">보도자료</div>
+          <div class="press-item-title">"균형발전 넘어 지방주도성장 시대로, 국토공간 대전환 시작됐다" — 지방주도성장 실행단계 선언</div>
+          <div class="press-item-desc">2026년 3월 3일 지방시대위원회 공식 보도자료. "지방주도성장 실행단계"를 공식 선언. 소멸 대응에서 성장 주도로의 패러다임 전환을 웹사이트와 동시 선언.</div>
+        </div>
+        <div class="press-item-meta"><div class="press-item-date">2026.03.03</div><div class="press-item-source">지방시대위원회</div></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     07. 주요 발견
+══════════════════════════════════ -->
+<div id="s-insight">
+  <div class="sec-header">
+    <p class="sec-eyebrow">Section 05</p>
+    <h2 class="sec-title">웹기록에서 발견한 것</h2>
+    <p class="sec-desc">원문 데이터에서만 포착 가능한 정책 언어의 실상</p>
+  </div>
+
+  <div class="insight-grid">
+    <div class="insight-card">
+      <div class="insight-num">FINDING 01</div>
+      <div class="insight-title">명칭 교체 ≠ 아젠다 교체</div>
+      <div class="insight-body">위원회 명칭이 바뀌어도 핵심 아젠다 5개는 지속된다. 자치경찰·지방재정·주민자치·공공기관 이전·수도권 불균형은 어떤 정부에서도 사라지지 않았다. 다만 전면·후면이 바뀌었다.</div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-num">FINDING 02</div>
+      <div class="insight-title">통계 대시보드의 진화</div>
+      <div class="insight-body">이명박 정부 지역발전위원회는 메인 페이지에 30개 지역통계를 2008년에 이미 실시간 임베드했다. 박근혜 때 REDIS로 고도화, 이재명 때 nabis.go.kr로 독립. 데이터 공개 방식이 계속 발전했다.</div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-num">FINDING 03</div>
+      <div class="insight-title">마이크로사이트 전략</div>
+      <div class="insight-body">박근혜 정부만이 사업별 독립 마이크로사이트를 운영했다(새뜰마을, 지역행복생활권, 선도사업). 정책을 브랜드화한 전략인 동시에, 웹기록에서 분절을 만든 요인이다.</div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-num">FINDING 04</div>
+      <div class="insight-title">"균형"의 귀환</div>
+      <div class="insight-body">이명박 정부는 "균형"을 지우고 "발전"으로 교체했다. 문재인 정부에서 "균형발전위원회"가 부활하고, 이재명 정부는 "지방시대위원회" 명칭을 유지하면서도 "균형성장"을 핵심어로 복귀시켰다.</div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-num">FINDING 05</div>
+      <div class="insight-title">자치경찰: 논의→제도→기본값</div>
+      <div class="insight-body">20년간 자치경찰의 완전한 제도화 궤적이 웹기록에 담겨 있다. 이명박 때 토론회 자료 → 박근혜 때 추진과 설치 → 문재인 때 시행 평가 → 이재명 때 재정·입법 분권으로 다음 과제 이동.</div>
+    </div>
+    <div class="insight-card">
+      <div class="insight-num">FINDING 06</div>
+      <div class="insight-title">기록 공백과 이관 방식</div>
+      <div class="insight-body">16대 원본 사이트는 소실됐다. 19대는 webarchives.pa.go.kr로 이관 보존됐다. 17·18대는 pa.go.kr 서브도메인으로 현재도 접근 가능하다. 이관 방식의 차이가 연구 접근성에 직접 영향을 미친다.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     06. 데이터 다운로드
+══════════════════════════════════ -->
+<div id="s-download">
+  <div class="sec-header">
+    <p class="sec-eyebrow">Section 08</p>
+    <h2 class="sec-title">데이터 다운로드</h2>
+
+  <div class="download-section">
+    <div class="dl-left">
+      <div class="dl-title">수집 데이터 원본</div>
+      <div class="dl-desc">웹 탐색으로 수집한 정부별 위원회 데이터, 공통 아젠다 분석 결과, 키워드 목록을 CSV·JSON 형태로 제공합니다.</div>
+      <div class="dl-btns">
+        <button class="dl-btn primary" onclick="downloadJSON()">↓ JSON</button>
+        <button class="dl-btn" onclick="downloadCSV()">↓ CSV 기본</button>
+        <button class="dl-btn" onclick="downloadAgendaCSV()">↓ CSV 아젠다 비교</button>
+      </div>
+    </div>
+    <div class="dl-right">
+      <div class="dl-schema">
+        // JSON 스키마<br>
+        { "committees": [{<br>
+        &nbsp;&nbsp;"era", "president", "period",<br>
+        &nbsp;&nbsp;"name", "slogan", "keywords",<br>
+        &nbsp;&nbsp;"agendas": {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;"수도권불균형",<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;"행정이전", "자치경찰",<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;"지방재정", "주민자치"<br>
+        &nbsp;&nbsp;}, "archive_url",<br>
+        &nbsp;&nbsp;"preservation_status"<br>
+        }], "common_agendas": [] }
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<!-- FOOTER -->
+<footer style="max-width:1120px;margin:0 auto;padding:28px 24px;">
+  <p class="footer-note">이 페이지는 대통령 직속 지방·균형발전 위원회 웹사이트(2003–2026)를 웹아카이빙 방법론으로 통시적으로 분석한 연구 자료입니다. 웹기록은 정책의 결과가 아니라 정부가 스스로를 설명한 언어의 역사를 보존합니다.</p>
+  <ul class="footer-links">
+    <h4>원본 아카이브</h4>
+    <li><a href="https://archives.knowhow.or.kr/m/policy/report/view/17614" target="_blank">노무현사료관 — 참여정부 국정운영백서 균형발전</a></li>
+    <li><a href="http://17region.pa.go.kr/main/main.php" target="_blank">17region.pa.go.kr</a> · <a href="http://17pcd.pa.go.kr/" target="_blank">17pcd.pa.go.kr</a> · <a href="http://17clar.pa.go.kr/" target="_blank">17clar.pa.go.kr</a></li>
+    <li><a href="http://18region.pa.go.kr/index.do" target="_blank">18region.pa.go.kr</a> · <a href="http://18clad.pa.go.kr/" target="_blank">18clad.pa.go.kr</a></li>
+    <li><a href="http://webarchives.pa.go.kr/19th/www.pcad.go.kr/" target="_blank">webarchives.pa.go.kr/19th</a></li>
+    <li><a href="https://www.balance.go.kr/base/main/view" target="_blank">balance.go.kr</a></li>
+  </ul>
+</footer>
+
+<script>
+// NAV — instant jump (no smooth scroll delay)
+function jumpTo(id, btn) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const navH = document.querySelector('.sticky-nav').offsetHeight;
+  const top = el.getBoundingClientRect().top + window.scrollY - navH - 8;
+  window.scrollTo({ top, behavior: 'instant' });
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// AGENDA TABS
+function showAg(id, btn) {
+  document.querySelectorAll('.ag-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.ag-chip').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// PRESS FILTER
+function filterPress(era, btn) {
+  document.querySelectorAll('.press-chip').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.press-item').forEach(item => {
+    item.style.display = (era === 'all' || item.dataset.era === era) ? '' : 'none';
+  });
+}
+
+// BAR CHART — compact, drawn via JS
+const chartData = [
+  { era: '노무현', short: '16대', values: [5, 5, 2, 4, 4] },
+  { era: '이명박', short: '17대', values: [3, 3, 2, 3, 2] },
+  { era: '박근혜', short: '18대', values: [3, 3, 3, 3, 5] },
+  { era: '문재인', short: '19대', values: [3, 4, 5, 4, 4] },
+  { era: '윤석열', short: '20대', values: [4, 3, 3, 3, 3] },
+  { era: '이재명', short: '21대', values: [5, 5, 4, 5, 5] },
+];
+const agNames = ['수도권·불균형','공공기관 이전','자치경찰·분권','지방재정 확충','주민자치·삶의질'];
+const agDescs = [
+  '수도권 집중과 지방 공동화 문제 — 위원회가 이를 얼마나 전면에 내세웠는가',
+  '신행정수도·혁신도시·기회발전특구 등 공간 재편 정책의 비중',
+  '자치경찰 도입 및 중앙권한 지방이양 관련 정책 강도',
+  '균형발전특별회계·재정분권 등 지방 재원 확충 정책의 우선순위',
+  '주민자치회·새뜰마을·삶의 질 개선 등 주민 밀착형 정책 비중',
+];
+const agColors = ['#4a90d9','#e07b54','#5bbf7a','#4db8b8','#c9a227'];
+const eraColors = ['var(--c16)','var(--c17)','var(--c18)','var(--c19)','var(--c20)','var(--c21)'];
+const MAX_H = 130;
+const tooltipEl = document.getElementById('barTooltip');
+const tooltipText = document.getElementById('barTooltipText');
+const tooltipDot = document.getElementById('barTooltipDot');
+
+const chartEl = document.getElementById('barChart');
+chartData.forEach((d, i) => {
+  const grp = document.createElement('div');
+  grp.className = 'bar-group';
+  const inner = document.createElement('div');
+  inner.className = 'bar-group-inner';
+  d.values.forEach((v, j) => {
+    const bar = document.createElement('div');
+    bar.className = 'bar-seg';
+    bar.style.height = (v / 5 * MAX_H) + 'px';
+    bar.style.background = agColors[j];
+    const strength = ['이등장','미흡','보통','중요','우선','최우선'][v];
+    bar.addEventListener('mouseenter', () => {
+      tooltipEl.style.opacity = '1';
+      tooltipDot.style.background = agColors[j];
+      tooltipText.innerHTML =
+        `<strong style="color:var(--text-primary)">${d.era} 정부</strong> &nbsp;|&nbsp; ` +
+        `<span style="color:${agColors[j]};font-weight:600">⑤${j+1} ${agNames[j]}</span> &nbsp;|&nbsp; ` +
+        `정책 강도: <strong>${strength}(${v}/5)</strong><br>` +
+        `<span style="font-size:12px;color:var(--text-muted)">${agDescs[j]}</span>`;
+    });
+    bar.addEventListener('mouseleave', () => {
+      tooltipEl.style.opacity = '0';
+    });
+    inner.appendChild(bar);
+  });
+  const lbl = document.createElement('div');
+  lbl.className = 'bar-label';
+  lbl.style.color = eraColors[i];
+  lbl.textContent = d.short;
+  grp.appendChild(inner);
+  grp.appendChild(lbl);
+  chartEl.appendChild(grp);
+});
+
+// SCROLL OBSERVER — update active nav button
+const sections = ['s-cards','s-agenda','s-keywords','s-structure','s-papers','s-press','s-insight','s-download'];
+const navBtns = document.querySelectorAll('.nav-btn');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const idx = sections.indexOf(e.target.id);
+      if (idx >= 0) navBtns.forEach((b, i) => b.classList.toggle('active', i === idx));
+    }
+  });
+}, { rootMargin: '-40% 0px -50% 0px' });
+sections.forEach(id => { const el = document.getElementById(id); if(el) obs.observe(el); });
+
+// DATA & DOWNLOAD
+const DATA = {
+  committees: [
+    { era:'16대', president:'노무현', period:'2003-2008', name:'국가균형발전위원회', slogan:'누구나 어디서나 행복할 수 있는 균형발전사회', keywords:['자립형 지방화','혁신도시','공공기관 이전','균형발전특별회계','지역혁신체계','내생적 발전'], archive_url:'https://archives.knowhow.or.kr/m/policy/report/view/17614', preservation_status:'원본 소실 — 노무현사료관 참조', agendas:{ 수도권불균형:'과도한 수도권 집중 — 공동화 명시', 행정이전:'신행정수도+혁신도시+기업도시 최초 법제화', 자치경찰:'분권위 별도 — 연구 단계', 지방재정:'균형발전특별회계 신설', 주민자치:'살기 좋은 지역 만들기 / 5도2촌' } },
+    { era:'17대', president:'이명박', period:'2008-2013', name:'지역발전위원회+지방분권촉진위원회+지방행정체제개편위원회', slogan:'소통과 화합의 상생발전', keywords:['광역경제권','상생발전','연계협력사업','창조지역사업','지방이양사무','시군구통합','주민자치회'], archive_url:'http://17region.pa.go.kr/main/main.php', preservation_status:'pa.go.kr 현재 접근 가능', agendas:{ 수도권불균형:'상생발전 프레임으로 전환', 행정이전:'혁신도시 지속 / 세종시 수정 시도 부결', 자치경찰:'자치경찰제 실시방안 토론회', 지방재정:'GRDP·재정자립도 30개 통계 메인 임베드', 주민자치:'읍면동 근린자치 학술세미나' } },
+    { era:'18대', president:'박근혜', period:'2013-2017', name:'지역발전위원회+지방자치발전위원회', slogan:'지역은 삶의 근간입니다', keywords:['지역행복생활권','새뜰마을','삶의 질','지방자치발전종합계획','자치경찰추진','지방일괄이양법','REDIS'], archive_url:'http://18region.pa.go.kr/index.do', preservation_status:'pa.go.kr 현재 접근 가능', agendas:{ 수도권불균형:'지역행복생활권 — 삶의 질로 재해석', 행정이전:'혁신도시 완공·입주 — 이후 정착 과제', 자치경찰:'자치경찰추진과 설치 — 조직 내재화', 지방재정:'재정분권 릴레이 토론회 / REDIS 구축', 주민자치:'새뜰마을 브랜드화 / 마이크로사이트 3개' } },
+    { era:'19대', president:'문재인', period:'2017-2022', name:'자치분권위원회', slogan:'우리 삶을 바꾸는 자치분권', keywords:['실질적 분권','주민자치','자치경찰 시행','지방재정확충','대도시 특례','지방이양 제안센터'], archive_url:'http://webarchives.pa.go.kr/19th/www.pcad.go.kr/', preservation_status:'대통령기록관 이관 — 열람 전용', agendas:{ 수도권불균형:'상징적 수사 아닌 실질 균형 — 이전 정부 비판', 행정이전:'혁신도시 시즌2 / 세종 행정수도 강화', 자치경찰:'자치경찰 전국 시행 — 8개월 평가', 지방재정:'정책제안센터·지방이양 제안센터 시민참여', 주민자치:'전국 민·관·학 현장 포럼' } },
+    { era:'20대', president:'윤석열', period:'2022-2025', name:'지방시대위원회', slogan:'대한민국 어디서나 살기 좋은 지방시대', keywords:['지방시대','지방소멸','기회발전특구','인구감소지역','기업 지방이전'], archive_url:'https://www.balance.go.kr/base/main/view', preservation_status:'balance.go.kr 운영 중', agendas:{ 수도권불균형:'지방소멸 위기 공식화', 행정이전:'기회발전특구 — 민간기업 이전 인센티브', 자치경찰:'재정·입법 분권으로 이동', 지방재정:'지방우대 재정 기조 / 초광역특별계정', 주민자치:'지방시대엑스포 / 지역 브랜드화' } },
+    { era:'21대', president:'이재명', period:'2025-현재', name:'지방시대위원회', slogan:'5극3특 균형성장 / 지방주도성장 / 국토공간 대전환', keywords:['5극3특','지방주도성장','국토공간 대전환','균형성장','행정통합','지역순환경제','세종 행정수도'], archive_url:'https://www.balance.go.kr/base/main/view', preservation_status:'balance.go.kr 운영 중', agendas:{ 수도권불균형:'지방주도성장 패러다임 전환', 행정이전:'세종 행정수도 핵심 과제 복귀 + 행정통합', 자치경찰:'실질적 분권 제도화', 지방재정:'5극3특 행재정 축 / 지역순환경제', 주민자치:'지역청년활동 특별위원회 신설' } },
+  ],
+  common_agendas: [
+    {id:'ag1',name:'수도권-지방 불균형'},{id:'ag2',name:'행정·공공기관 이전'},
+    {id:'ag3',name:'자치경찰·분권'},{id:'ag4',name:'지방재정 확충'},{id:'ag5',name:'주민자치·삶의질'}
+  ],
+  sources: { whitepaper: '참여정부 국정운영백서 균형발전 (273p)', method: 'Browser-based web archive crawl 2026-03' }
+};
+
+function downloadJSON() {
+  const blob = new Blob([JSON.stringify(DATA, null, 2)], {type:'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = 'decentralization_committees_KR.json'; a.click();
+}
+function downloadCSV() {
+  const h = ['정부','대통령','기간','위원회명','슬로건','키워드','아카이브URL','보존상태'];
+  const rows = DATA.committees.map(c => [c.era, c.president, c.period, `"${c.name}"`, `"${c.slogan}"`, `"${c.keywords.join('; ')}"`, c.archive_url, `"${c.preservation_status}"`]);
+  const csv = [h, ...rows].map(r => r.join(',')).join('\n');
+  const blob = new Blob(['\uFEFF'+csv], {type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = 'committees_basic.csv'; a.click();
+}
+function downloadAgendaCSV() {
+  const ags = ['수도권불균형','행정이전','자치경찰','지방재정','주민자치'];
+  const h = ['정부','대통령','기간',...ags];
+  const rows = DATA.committees.map(c => [c.era, c.president, c.period, ...ags.map(ag => `"${(c.agendas[ag]||'').replace(/"/g,"''")}\"`)]);
+  const csv = [h, ...rows].map(r => r.join(',')).join('\n');
+  const blob = new Blob(['\uFEFF'+csv], {type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = 'agendas_comparison.csv'; a.click();
+}
+</script>
+</body>
+</html>
