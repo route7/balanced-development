@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -992,6 +993,18 @@ footer {
 .press-item a { text-decoration: none; }
 .press-item a:hover .press-item-title { color: var(--accent); }
 
+
+.press-link {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px dashed var(--border-strong);
+  transition: color 0.15s, border-color 0.15s;
+}
+.press-link:hover {
+  color: var(--accent) !important;
+  border-bottom-color: var(--accent) !important;
+}
+
 /* ── RESPONSIVE ── */
 @media (max-width: 900px) {
   .masthead { padding: 36px 24px 32px; }
@@ -1637,7 +1650,7 @@ footer {
         <div class="press-item-era"><div class="press-item-era-dot" style="background:var(--c16)"></div><div class="press-item-era-label">16대<br>2003</div></div>
         <div class="press-item-body">
           <div class="press-item-type">신문기사</div>
-          <div class="press-item-title">노 대통령 "행정수도, 충청으로 이전하겠다" — 지방균형발전 국정과제 선언</div>
+          <div class="press-item-title"><a href="https://www.archives.go.kr/next/newsearch/listSubjectDescription.do?id=001321" target="_blank" class="press-link"></a></div>
           <div class="press-item-desc">노무현 후보의 대선 공약이 실제 국정과제로 전환되는 과정. 국가균형발전위원회 출범과 함께 균형발전특별법 입법 추진 배경 보도. "4대 강의 기적" 비전 제시 맥락.</div>
         </div>
         <div class="press-item-meta"><div class="press-item-date">2003.02</div><div class="press-item-source">한겨레</div></div>
@@ -1647,7 +1660,7 @@ footer {
         <div class="press-item-era"><div class="press-item-era-dot" style="background:var(--c16)"></div><div class="press-item-era-label">16대<br>2004</div></div>
         <div class="press-item-body">
           <div class="press-item-type">정책간행물</div>
-          <div class="press-item-title">국가균형발전특별법 해설집 — 산업연구원</div>
+          <div class="press-item-title"><a href="https://www.nabis.go.kr/termsDetailView.do?menucd=189&gbnCode=S51&eventNo=31" target="_blank" class="press-link">국가균형발전특별법 해설집 — 산업연구원</a></div>
           <div class="press-item-desc">2004년 1월 제정된 균특법의 조문별 해설. 균형발전위원회 설치, 특별회계 신설, 5개년계획 의무화의 법적 근거 정리. 역대 정부 균형발전정책 비교표(1962~2003) 수록.</div>
         </div>
         <div class="press-item-meta"><div class="press-item-date">2004.12</div><div class="press-item-source">산업연구원(KIET)</div></div>
@@ -1657,7 +1670,7 @@ footer {
         <div class="press-item-era"><div class="press-item-era-dot" style="background:var(--c17)"></div><div class="press-item-era-label">17대<br>2010</div></div>
         <div class="press-item-body">
           <div class="press-item-type">신문기사</div>
-          <div class="press-item-title">이명박 대통령, 세종시 수정안 직접 발표 "과학비즈니스벨트로"</div>
+          <div class="press-item-title"><a href="https://m.ohmynews.com/NWS_Web/Mobile/at_pg.aspx?CNTN_CD=A0001408684" target="_blank" class="press-link">이명박 대통령, 세종시 수정안 직접 발표 "과학비즈니스벨트로"</a></div>
           <div class="press-item-desc">노무현 정부가 시작한 행정중심복합도시(세종시)를 과학비즈니스벨트로 바꾸려는 수정안 발표. 지역발전위원회가 "상생발전" 담론으로 프레임 교체를 시도하는 배경. 결국 국회 부결.</div>
         </div>
         <div class="press-item-meta"><div class="press-item-date">2010.01</div><div class="press-item-source">조선일보</div></div>
@@ -1667,7 +1680,7 @@ footer {
         <div class="press-item-era"><div class="press-item-era-dot" style="background:var(--c17)"></div><div class="press-item-era-label">17대<br>2013</div></div>
         <div class="press-item-body">
           <div class="press-item-type">정책간행물</div>
-          <div class="press-item-title">지역발전위원회 — 지역상생포럼 연구발표회 자료집</div>
+          <div class="press-item-title"><a href="http://17region.pa.go.kr/main/main.php" target="_blank" class="press-link">지역발전위원회 — 지역상생포럼 연구발표회 자료집</a></div>
           <div class="press-item-desc">이명박 정부 말기인 2013년 1월 30일 개최. "소통과 화합의 상생발전"을 기치로 한 지역상생포럼의 성과 총괄. 17region.pa.go.kr에 게시된 마지막 주요 행사 자료.</div>
         </div>
         <div class="press-item-meta"><div class="press-item-date">2013.01</div><div class="press-item-source">지역발전위원회</div></div>
@@ -1677,7 +1690,7 @@ footer {
         <div class="press-item-era"><div class="press-item-era-dot" style="background:var(--c18)"></div><div class="press-item-era-label">18대<br>2014</div></div>
         <div class="press-item-body">
           <div class="press-item-type">신문기사</div>
-          <div class="press-item-title">박 대통령 "지역행복생활권 구현, 주민 삶의 질 높이겠다"</div>
+          <div class="press-item-title"><a href="http://18region.pa.go.kr/index.do" target="_blank" class="press-link">박 대통령 "지역행복생활권 구현, 주민 삶의 질 높이겠다"</a></div>
           <div class="press-item-desc">박근혜 정부 지역발전정책의 핵심 개념 "지역행복생활권" 발표. "삶의 근간"이라는 위원회 슬로건과 일치하는 언어 사용. 새뜰마을 사업과 선도사업 브랜드화 배경 보도.</div>
         </div>
         <div class="press-item-meta"><div class="press-item-date">2014.03</div><div class="press-item-source">연합뉴스</div></div>
@@ -1687,7 +1700,7 @@ footer {
         <div class="press-item-era"><div class="press-item-era-dot" style="background:var(--c18)"></div><div class="press-item-era-label">18대<br>2017</div></div>
         <div class="press-item-body">
           <div class="press-item-type">정책간행물</div>
-          <div class="press-item-title">지방자치발전 종합계획 — 지방자치발전위원회</div>
+          <div class="press-item-title"><a href="http://18clad.pa.go.kr/" target="_blank" class="press-link">지방자치발전 종합계획 — 지방자치발전위원회</a></div>
           <div class="press-item-desc">박근혜 정부 지방자치발전위원회가 수립한 종합계획. 자치경찰 도입, 지방일괄이양법 추진, 주민자치회 활성화 등 20개 과제 포함. 18clad.pa.go.kr에 게시된 핵심 정책문서.</div>
         </div>
         <div class="press-item-meta"><div class="press-item-date">2017.02</div><div class="press-item-source">지방자치발전위원회</div></div>
@@ -1697,7 +1710,7 @@ footer {
         <div class="press-item-era"><div class="press-item-era-dot" style="background:var(--c19)"></div><div class="press-item-era-label">19대<br>2018</div></div>
         <div class="press-item-body">
           <div class="press-item-type">신문기사</div>
-          <div class="press-item-title">문재인 정부 자치분권로드맵 발표 "실질적 지방분권 실현"</div>
+          <div class="press-item-title"><a href="https://www.korea.kr/special/policyCurationView.do?newsId=148863555" target="_blank" class="press-link">문재인 정부 자치분권로드맵 발표 "실질적 지방분권 실현"</a></div>
           <div class="press-item-desc">국가균형발전위원회 부활과 자치분권위원회 신설 발표. "상징적 수사가 아닌 실질적 균형발전"이라는 언어로 이전 정부 차별화. 재정분권 1단계(지방소비세율 인상 등) 추진 계획 발표.</div>
         </div>
         <div class="press-item-meta"><div class="press-item-date">2018.09</div><div class="press-item-source">경향신문</div></div>
@@ -1707,7 +1720,7 @@ footer {
         <div class="press-item-era"><div class="press-item-era-dot" style="background:var(--c19)"></div><div class="press-item-era-label">19대<br>2021</div></div>
         <div class="press-item-body">
           <div class="press-item-type">정책간행물</div>
-          <div class="press-item-title">자치경찰제 시행 8개월 평가 보고서 — 자치분권위원회</div>
+          <div class="press-item-title"><a href="http://webarchives.pa.go.kr/19th/www.pcad.go.kr/" target="_blank" class="press-link">자치경찰제 시행 8개월 평가 보고서 — 자치분권위원회</a></div>
           <div class="press-item-desc">2021년 7월 자치경찰제 전국 시행 후 8개월 성과 평가. "주민밀착 정책 본격 추진" 성과 언어 사용. webarchives.pa.go.kr/19th에 보존된 위원동정 자료.</div>
         </div>
         <div class="press-item-meta"><div class="press-item-date">2022.02</div><div class="press-item-source">자치분권위원회</div></div>
@@ -1717,7 +1730,7 @@ footer {
         <div class="press-item-era"><div class="press-item-era-dot" style="background:var(--c20)"></div><div class="press-item-era-label">20대<br>2023</div></div>
         <div class="press-item-body">
           <div class="press-item-type">신문기사</div>
-          <div class="press-item-title">"지방소멸 시대" 본격화 — 지방시대위원회 출범과 기회발전특구 지정</div>
+          <div class="press-item-title"><a href="https://www.balance.go.kr/base/board/list?boardManagementNo=11&menuLevel=2&menuNo=55" target="_blank" class="press-link">"지방소멸 시대" 본격화 — 지방시대위원회 출범과 기회발전특구 지정</a></div>
           <div class="press-item-desc">윤석열 정부 지방시대위원회 공식 출범 보도. "지방소멸"이라는 위기 언어가 정부 공식 문서에 처음 등장한 맥락. 기회발전특구 지정 계획 및 기업 지방이전 인센티브 발표.</div>
         </div>
         <div class="press-item-meta"><div class="press-item-date">2023.01</div><div class="press-item-source">중앙일보</div></div>
@@ -1727,7 +1740,7 @@ footer {
         <div class="press-item-era"><div class="press-item-era-dot" style="background:var(--c20)"></div><div class="press-item-era-label">20대<br>2023</div></div>
         <div class="press-item-body">
           <div class="press-item-type">정책간행물</div>
-          <div class="press-item-title">제1차 지방시대 종합계획 (2023~2027) — 지방시대위원회</div>
+          <div class="press-item-title"><a href="http://www.balance.go.kr/base/board/read?boardManagementNo=11&boardNo=9245&searchCategory=&page=2&searchType=&searchWord=&menuLevel=&menuNo=" target="_blank" class="press-link">제1차 지방시대 종합계획 (2023~2027) — 지방시대위원회</a></div>
           <div class="press-item-desc">20년간 분리 추진됐던 균형발전계획과 지방분권계획을 처음으로 통합한 계획서. 지방분권·교육개혁·혁신성장·특화발전·생활복지 5대 전략, 22개 핵심과제 제시.</div>
         </div>
         <div class="press-item-meta"><div class="press-item-date">2023.11</div><div class="press-item-source">지방시대위원회</div></div>
@@ -1737,7 +1750,7 @@ footer {
         <div class="press-item-era"><div class="press-item-era-dot" style="background:var(--c21)"></div><div class="press-item-era-label">21대<br>2025</div></div>
         <div class="press-item-body">
           <div class="press-item-type">신문기사</div>
-          <div class="press-item-title">이재명 정부 "5극3특 균형성장" 발표 — "균형발전 넘어 지방주도성장"</div>
+          <div class="press-item-title"><a href="https://www.balance.go.kr/base/main/view" target="_blank" class="press-link"></a></div>
           <div class="press-item-desc">이재명 정부 지방시대위원회 비전 발표. 윤석열 정부의 "지방시대" 명칭을 유지하되 내용을 5극3특·지방주도성장·국토공간 대전환으로 교체. 세종 행정수도 이전 핵심 과제 복귀.</div>
         </div>
         <div class="press-item-meta"><div class="press-item-date">2025.08</div><div class="press-item-source">한국일보</div></div>
@@ -1747,7 +1760,7 @@ footer {
         <div class="press-item-era"><div class="press-item-era-dot" style="background:var(--c21)"></div><div class="press-item-era-label">21대<br>2026</div></div>
         <div class="press-item-body">
           <div class="press-item-type">보도자료</div>
-          <div class="press-item-title">"균형발전 넘어 지방주도성장 시대로, 국토공간 대전환 시작됐다" — 지방주도성장 실행단계 선언</div>
+          <div class="press-item-title"><a href="https://www.balance.go.kr/base/board/read?boardManagementNo=11&boardNo=10095&searchCategory=&page=1&searchType=&searchWord=&menuLevel=2&menuNo=55" target="_blank" class="press-link">"균형발전 넘어 지방주도성장 시대로, 국토공간 대전환 시작됐다" — 지방주도성장 실행단계 선언</a></div>
           <div class="press-item-desc">2026년 3월 3일 지방시대위원회 공식 보도자료. "지방주도성장 실행단계"를 공식 선언. 소멸 대응에서 성장 주도로의 패러다임 전환을 웹사이트와 동시 선언.</div>
         </div>
         <div class="press-item-meta"><div class="press-item-date">2026.03.03</div><div class="press-item-source">지방시대위원회</div></div>
