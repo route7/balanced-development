@@ -1170,6 +1170,57 @@ b,strong{font-weight:700}
 .press-item-link{display:inline-block;margin-top:7px;font-size:12.5px;color:var(--accent);font-weight:500;
   text-decoration:underline;text-decoration-color:rgba(26,107,90,.35);text-underline-offset:3px}
 .press-item-link:hover{text-decoration-color:var(--accent)}
+
+/* ═══ 전자기록 아카이브 ═══ */
+.erec-list{margin-top:16px}
+.er-era-head{font-size:15px;font-weight:700;margin:22px 0 10px;font-family:'IBM Plex Mono',monospace;letter-spacing:.02em}
+.er-era-count{font-size:12px;color:var(--text-muted);font-weight:400;margin-left:6px}
+.er-item{display:flex;gap:16px;background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:15px 18px;margin-bottom:10px;box-shadow:var(--shadow-sm)}
+.er-side{flex:0 0 84px;text-align:center}
+.er-ym{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:14.5px}
+.er-kind{display:inline-block;margin-top:6px;font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px}
+.k-doc{background:#e8f0fe;color:#1a4480}
+.k-recv{background:#fdf0e6;color:#9e5a1f}
+.er-body{flex:1;min-width:0}
+.er-title{font-size:15px;font-weight:600;color:var(--text-primary);line-height:1.5}
+.er-meta{font-size:13px;color:var(--text-secondary);margin-top:3px}
+.er-flow{font-size:13px;color:var(--text-secondary);margin-top:5px}
+.er-appr{font-size:12.5px;color:var(--text-muted);margin-top:3px}
+.er-files{margin-top:7px}
+.er-files summary{font-size:12.5px;color:var(--accent);cursor:pointer;font-weight:500}
+.er-file{font-size:12.5px;color:var(--text-secondary);padding:3px 0 0 6px}
+@media(max-width:600px){.er-item{flex-direction:column;gap:8px}.er-side{display:flex;gap:10px;align-items:center;text-align:left}}
+
+/* ═══ 법률 타임라인 ═══ */
+.law-timeline-block{margin-top:36px}
+.law-tl{list-style:none;margin:14px 0 0;padding:0}
+.law-tl li{position:relative;display:flex;gap:14px;padding:0 0 18px 22px;border-left:2px solid var(--border-strong)}
+.law-tl li:last-child{padding-bottom:0}
+.law-tl li::before{content:'';position:absolute;left:-7px;top:3px;width:12px;height:12px;border-radius:50%;background:var(--tlc);border:2.5px solid var(--surface)}
+.tl-date{flex:0 0 86px;font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:13px;color:var(--tlc)}
+.tl-body{font-size:14px;line-height:1.7;color:var(--text-secondary)}
+.tl-body b{color:var(--text-primary)}
+.tl-body a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(26,107,90,.35)}
+/* ═══ 통계 카드 ═══ */
+.stats-block{margin-top:40px}
+.stat-charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-top:14px}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow-sm)}
+.sc-title{font-size:14.5px;font-weight:700;color:var(--text-primary);margin-bottom:10px}
+.sc-note{font-size:13px;color:var(--text-secondary);line-height:1.65;margin-top:8px}
+/* ═══ 용어사전 ═══ */
+.gloss-block{margin-top:40px}
+.gloss-search{width:100%;max-width:420px;margin:10px 0 16px;padding:9px 14px;font-size:14px;border:1.5px solid var(--border-strong);border-radius:999px;background:var(--surface);color:var(--text-primary);outline:none}
+.gloss-search:focus{border-color:var(--accent)}
+.gloss-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.gloss-item{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:13px 15px;box-shadow:var(--shadow-sm)}
+.gi-term{font-size:14.5px;font-weight:700;color:var(--text-primary);margin-bottom:5px;display:flex;align-items:center;gap:8px}
+.gi-era{font-size:10.5px;font-weight:700;border-radius:999px;padding:2px 8px;font-family:'IBM Plex Mono',monospace}
+.gi-def{font-size:13px;line-height:1.65;color:var(--text-secondary)}
+
+.er-body-view{margin-top:5px}
+.er-body-view summary{font-size:12.5px;color:var(--accent);cursor:pointer;font-weight:600}
+.er-fulltext{margin-top:8px;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:14px 16px;font-size:13.5px;line-height:1.85;color:var(--text-primary)}
 </style>
 </head>
 <body>
@@ -1195,7 +1246,7 @@ b,strong{font-weight:700}
     <button class="nav-btn active" onclick="jumpTo('s-cards',this)"><span class="nav-badge">01</span>정부별 위원회<span class="nav-tooltip">16대~21대 위원회 명칭·슬로건·키워드·아카이브 URL</span></button>
     <button class="nav-btn" onclick="jumpTo('s-agenda',this)"><span class="nav-badge">02</span>아젠다 추적기<span class="nav-tooltip">9대 공통 아젠다가 각 정부에서 어떤 언어로 표현됐는지 비교</span></button>
     <button class="nav-btn" onclick="jumpTo('s-keywords',this)"><span class="nav-badge">03</span>키워드 분포<span class="nav-tooltip">위원회 명칭 진자운동과 시기별 핵심 용어 변화</span></button>
-    <button class="nav-btn" onclick="jumpTo('s-structure',this)"><span class="nav-badge">04</span>위원회 변천<span class="nav-tooltip">분리(17대 3개) → 통합(20·21대 1개) 구조 변화 다이어그램</span></button>
+    <button class="nav-btn" onclick="jumpTo('s-structure',this)"><span class="nav-badge">04</span>대통령기록물<span class="nav-tooltip">청와대·위원회 생산 및 접수 전자기록 — 생산시기 기준 정부별 구분</span></button>
     <button class="nav-btn" onclick="jumpTo('s-press',this)"><span class="nav-badge">05</span>언론·간행물<span class="nav-tooltip">각 시기 주요 언론보도 및 정책간행물 목록</span></button>
     <button class="nav-btn" onclick="jumpTo('s-visual',this)"><span class="nav-badge">06</span>사진·영상<span class="nav-tooltip">대통령기록관 컬렉션·영상 아카이브·뉴스 클립·기록물 연계 예고</span></button>
     <button class="nav-btn" onclick="jumpTo('s-papers',this)"><span class="nav-badge">07</span>연구·논문<span class="nav-tooltip">국가균형발전·지방분권 관련 주요 학술논문 및 연구보고서 요약</span></button>
@@ -1382,6 +1433,26 @@ b,strong{font-weight:700}
       </tbody>
     </table>
     <p class="sub-block-note">※ pa.go.kr 보존 서브도메인은 로봇 정책상 자동 수집이 차단됨(2026.06 확인) — 상세 게시물 수집은 수동 확인 병행 필요.</p>
+  </div>
+
+  <div class="law-timeline-block">
+    <h3 class="sub-block-title">법률·위원회 연혁 타임라인 — 개편일은 곧 법 개정일이다</h3>
+    <p class="sub-block-desc">위원회의 생몰(生沒)은 대통령이 아니라 법률이 결정했다. ★ 표시는 법 개정과 위원회 개편이 동기화된 지점. 법령명을 클릭하면 국가법령정보센터 원문으로 연결.</p>
+    <ul class="law-tl">
+      <li style="--tlc:var(--text-muted)"><span class="tl-date">1999.01</span><div class="tl-body"><a href="https://www.law.go.kr/법령/중앙행정권한의지방이양촉진등에관한법률" target="_blank">지방이양촉진법</a> 제정 — 지방이양추진위원회(김대중 정부). 위원회 시대의 전사(前史).</div></li>
+      <li style="--tlc:var(--c16)"><span class="tl-date">2003.04</span><div class="tl-body">★ 국가균형발전위원회(04.07)·정부혁신지방분권위원회 출범 — 대통령령 근거로 먼저 설치.</div></li>
+      <li style="--tlc:var(--c16)"><span class="tl-date">2004.01.16</span><div class="tl-body"><b>3대 특별법 동시 공포</b> — <a href="https://www.law.go.kr/법령/국가균형발전특별법" target="_blank">국가균형발전특별법</a>(균특회계 신설) + 지방분권특별법 + 신행정수도특별법. 균형발전 제도화의 빅뱅.</div></li>
+      <li style="--tlc:var(--c16)"><span class="tl-date">2004.10.21</span><div class="tl-body">신행정수도법 <b>위헌 결정</b>(헌재) → 2005.03 행정중심복합도시법으로 우회 — 세종시의 법적 탄생.</div></li>
+      <li style="--tlc:var(--c17)"><span class="tl-date">2008.02</span><div class="tl-body"><a href="https://www.law.go.kr/법령/지방분권촉진에관한특별법" target="_blank">지방분권촉진특별법</a> 개정 → ★ 지방분권촉진위원회 출범(2008.12.02).</div></li>
+      <li style="--tlc:var(--c17)"><span class="tl-date">2009.04.22</span><div class="tl-body">균특법 개정 → ★ 국가균형발전위 → <b>지역발전위원회</b> 개편. '균형'이 법률 용어에서 후퇴하고 광역경제권 도입.</div></li>
+      <li style="--tlc:var(--c17)"><span class="tl-date">2010.10</span><div class="tl-body">지방행정체제개편특별법 제정 → ★ 지방행정체제개편추진위원회 출범(2011.02).</div></li>
+      <li style="--tlc:var(--c18)"><span class="tl-date">2013.05.28</span><div class="tl-body"><a href="https://www.law.go.kr/법령/지방분권및지방행정체제개편에관한특별법" target="_blank">지방분권·행정체제개편 통합법</a> → ★ 두 위원회 통합, <b>지방자치발전위원회</b> 신설.</div></li>
+      <li style="--tlc:var(--c19)"><span class="tl-date">2018.03.20</span><div class="tl-body">균특법·지방분권법 동시 개정 → ★ <b>국가균형발전위원회 명칭 환원</b> + <b>자치분권위원회</b> 개편. '균형'의 법률적 귀환.</div></li>
+      <li style="--tlc:var(--c19)"><span class="tl-date">2020.12</span><div class="tl-body"><a href="https://www.law.go.kr/법령/지방자치법" target="_blank">지방자치법 전부개정</a>(32년 만) — 특별지방자치단체·주민조례발안 제도화. 부울경특별연합의 법적 기반.</div></li>
+      <li style="--tlc:var(--c19)"><span class="tl-date">2021.01</span><div class="tl-body">경찰법 전부개정 — <b>자치경찰제</b> 법제화, 2021.07 전국 시행. 20년 논의의 종착.</div></li>
+      <li style="--tlc:var(--c20)"><span class="tl-date">2023.07.10</span><div class="tl-body"><a href="https://www.law.go.kr/법령/지방자치분권및지역균형발전에관한특별법" target="_blank">지방자치분권·지역균형발전 특별법</a> 시행 → ★ 20년 분리 추진의 종결, <b>지방시대위원회</b> 완전통합 출범.</div></li>
+      <li style="--tlc:var(--c21)"><span class="tl-date">2026</span><div class="tl-body">지방분권균형발전법 개정안 국회 통과 — <b>5극3특 균형성장</b> 법제화(지방시대위 공지 확인). 명칭 유지·내용 교체의 최신 사례.</div></li>
+    </ul>
   </div>
 
 </div>
@@ -1579,6 +1650,13 @@ b,strong{font-weight:700}
       </div>
     </div>
   </div>
+
+  <div class="gloss-block">
+    <h3 class="sub-block-title">정책 용어사전 — 20년의 언어를 한 페이지로</h3>
+    <p class="sub-block-desc">위원회들이 만들어낸 정책 용어. 색은 그 용어를 만든(또는 전면화한) 정부.</p>
+    <input class="gloss-search" id="glossSearch" placeholder="용어 검색… (예: 특구, 자치, 균형)" oninput="glossFilter()">
+    <div class="gloss-grid" id="glossGrid"></div>
+  </div>
 </div>
 
 <!-- ══════════════════════════════════
@@ -1692,63 +1770,37 @@ b,strong{font-weight:700}
     </div>
 
   </div>
+  <div class="stats-block">
+    <h3 class="sub-block-title">숫자로 보는 20년 — 정책의 배경이 된 세 개의 곡선</h3>
+    <p class="sub-block-desc">왜 6개 정부가 20년간 같은 아젠다를 반복했는가. 아래 세 지표가 그 답이다. (수치는 통계청·한국고용정보원·기획재정부 공표 기준 근사치)</p>
+    <div class="stat-charts">
+      <div class="stat-card"><div class="sc-title">① 수도권 인구 비중 — 2019년, 절반을 넘다</div><div id="chartSudogwon"></div>
+        <div class="sc-note">국토 11.8%에 인구 절반. 2019년 말 사상 첫 50% 돌파(주민등록 기준) — 모든 균형발전 정책의 출발점이자, 20년에도 꺾이지 않은 곡선.</div>
+        <a class="vc-link" href="https://m.ktv.go.kr/program/again/view?content_id=607957" target="_blank">▶ KTV 뉴스 — "수도권 인구 비중 사상 첫 50% 돌파"</a></div>
+      <div class="stat-card"><div class="sc-title">② 소멸위험 시·군·구 — 절반을 넘긴 위기</div><div id="chartSomyeol"></div>
+        <div class="sc-note">한국고용정보원 지방소멸위험지수 기준. 2017년 85곳에서 2024년 130곳(전체 228곳의 57%)으로 — '지방소멸'이 20대 정부의 공식 어휘가 된 통계적 배경.</div></div>
+      <div class="stat-card"><div class="sc-title">③ 균형발전 특별회계 — 이름은 다섯 번, 돈은 두 배</div><div id="chartAccount"></div>
+        <div class="sc-note">회계 명칭도 위원회처럼 진자운동했다: 균특(2005)→광특(2010)→지특(2015)→균특(2019)→지역균형발전특별회계(2023). 규모는 5.4조에서 11조원대로. 2026년 포괄보조 확대(3.8조→10.6조)로 구조 자체가 바뀌는 중.</div></div>
+    </div>
+  </div>
+
 </div>
 
 <!-- ══════════════════════════════════
-     04. 위원회 변천
+     04. 대통령기록물
 ══════════════════════════════════ -->
 <div id="s-structure">
   <div class="sec-header">
     <p class="sec-eyebrow">Section 04</p>
-    <h2 class="sec-title">위원회 구조 변천</h2>
-    <p class="sec-desc">분리·통합의 반복이 보여주는 정책 우선순위의 변화</p>
+    <h2 class="sec-title">대통령기록물(청와대 및 위원회 생산, 접수 문서)</h2>
+    <p class="sec-desc">청와대 기록관리시스템(RMS)에서 대통령기록관으로 이관한 전자기록(공공기록물)의 원문, 메타데이터는 정책이 오간 실제 경로를 보여준다. 생산시기(연·월) 기준으로 정부별 구분.</p>
   </div>
 
-  <div class="structure-section">
-    <div class="struct-wrap">
-      <div class="struct-row">
-        <div class="struct-era">16대<br>2003–08</div>
-        <div class="struct-boxes">
-          <div class="struct-box" style="color:var(--c16);background:var(--c16-bg)">국가균형발전위원회<div class="struct-box-sub">균형발전 + 분권 통합</div></div>
-        </div>
-        <div class="struct-note">사이트 1개 / 원본 소실</div>
-      </div>
-      <div class="struct-row">
-        <div class="struct-era">17대<br>2008–13</div>
-        <div class="struct-boxes">
-          <div class="struct-box" style="color:var(--c17);background:var(--c17-bg)">지역발전위원회<div class="struct-box-sub">경제·발전 중심</div></div>
-          <span class="struct-plus">+</span>
-          <div class="struct-box" style="color:var(--c17);background:var(--c17-bg)">지방분권촉진위원회<div class="struct-box-sub">분권·이양</div></div>
-          <span class="struct-plus">+</span>
-          <div class="struct-box" style="color:var(--c17);background:var(--c17-bg)">지방행정체제개편위원회<div class="struct-box-sub">구조개편</div></div>
-        </div>
-        <div class="struct-note">사이트 3개 / 최다 분화</div>
-      </div>
-      <div class="struct-row">
-        <div class="struct-era">18대<br>2013–17</div>
-        <div class="struct-boxes">
-          <div class="struct-box" style="color:var(--c18);background:var(--c18-bg)">지역발전위원회<div class="struct-box-sub">+ 마이크로사이트 3개</div></div>
-          <span class="struct-plus">+</span>
-          <div class="struct-box" style="color:var(--c18);background:var(--c18-bg)">지방자치발전위원회<div class="struct-box-sub">분권·자치 통합</div></div>
-        </div>
-        <div class="struct-note">사이트 5개 / 부분통합</div>
-      </div>
-      <div class="struct-row">
-        <div class="struct-era">19대<br>2017–22</div>
-        <div class="struct-boxes">
-          <div class="struct-box" style="color:var(--c19);background:var(--c19-bg)">자치분권위원회 (단일)<div class="struct-box-sub">+ 국가균형발전위원회 별도 부활</div></div>
-        </div>
-        <div class="struct-note">사이트 1개 / 이관 보존</div>
-      </div>
-      <div class="struct-row">
-        <div class="struct-era">20·21대<br>2022–</div>
-        <div class="struct-boxes">
-          <div class="struct-box" style="color:var(--c21);background:var(--c21-bg)">지방시대위원회 (완전통합)<div class="struct-box-sub">균형발전 + 자치분권 재통합</div></div>
-        </div>
-        <div class="struct-note">사이트 1개 / balance.go.kr</div>
-      </div>
-    </div>
-    <p style="font-size:12px;color:var(--text-muted);margin-top:12px;font-family:'IBM Plex Mono',monospace;line-height:1.8;">구조 변화 패턴: 분리(17대 최대 3개) → 부분통합(18대) → 단일화 시도(19대) → 완전통합(20·21대)</p>
+  <div class="pg-filter" id="erFilter"></div>
+  <div class="erec-list" id="erecList"></div>
+  <div class="notice-box" style="margin-top:14px">
+    <div class="nb-title">🗂️ 구축 안내</div>
+    <div class="nb-body">현재 <b>테스트 구축 단계(7건)</b>. 연관성이 확인된 전자기록 10여 건과 대통령기록물(이지원 보고서·지시사항카드)을 순차 추가 예정. 원문(HWP)·이관 XML은 별도 보관 중이며, 추후 기록건 단위 열람 연계를 붙인다.</div>
   </div>
 </div>
 
@@ -2033,14 +2085,6 @@ b,strong{font-weight:700}
       <div class="vc-body vc-caption">노무현 대통령이 경북 안동 안동과학대학에서 2단계 균형발전정책 추진 방향을 직접 설명한 32분 20초 영상(생산: 대통령비서실, 노무현사료관 소장). "1단계 정책의 뼈대에 살을 붙이고 그릇에 내용물을 담는 것" — 이 아카이브가 파일럿으로 처리한 대통령기록물 「2단계 균형발전정책 구상(안) 중간 보고」(2007.03.07 이지원 보고)와 직접 연결되는 기록이다.
       <br><a class="vc-link" href="https://archives.knowhow.or.kr/record/video/view/2055437" target="_blank">↗ 노무현사료관 원본 페이지 (재생 안 될 경우)</a></div>
     </div>
-  </div>
-
-  <div class="notice-box">
-    <div class="nb-title">🔗 다음 단계 — 대통령기록물 문서 연계 (예정)</div>
-    <div class="nb-body">웹기록의 이면에 있는 <b>대통령기록물 원문</b>을 기록건 단위로 연계한다. 파일럿 처리 완료 2건:
-      ① <b>「참여정부 국정성과보고」</b>(국가균형발전위 정책연구팀, 2007.02.01 서면보고) — 노무현 대통령 별지의견(2007.02.02) 포함
-      ② <b>「2단계 균형발전정책 구상(안) 중간 보고」</b>(강태혁 비서관, 2007.03.07 이지원 보고) — 2005~2006 대통령지시 6건과 연결.
-      이관정보(RMS XML)의 보고경로(작성자→비서관→위원장→대통령)까지 함께 공개할 예정.</div>
   </div>
 </div>
 
@@ -2469,6 +2513,112 @@ function vgPlay(id){
   if(box) box.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="youtube player" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
 }
 vgRender();
+
+// ═══ 전자기록 아카이브 ═══
+// 항목: {ym:'YYYY.MM', era:'17대', gov:'이명박 정부', c:'c17', kind:'생산'|'접수', title, org:생산/발신 주체, committee:소관 위원회, folder:기록물철, flow:발신→수신, approval:결재경로, files:[...], open:'공개'}
+const ERECORDS=[
+{ym:'2010.12',era:'17대',gov:'이명박 정부',c:'c17',kind:'생산',title:'국회의원 및 지방선거제도 개선방안 전달',org:'사회통합위원회',committee:'지방행정체제개편추진위 관련 기록군',folder:'지역분과 운영지원',flow:'사회통합위원회 위원장 발신',approval:'최종인 사무관(기안) → 이원열 팀장(검토) → 박경배 단장(결재)',files:['국회의원 및 지방선거제도 개선방안 전달.hwp','선거제도 개선 서한문(12.15).hwp','1210 지방선거제도 개선방안 최종.hwp','1210 국회의원 선거제도 개선방안 최종.hwp','1210 제도개선 추진경과 보고서(보완).hwp'],open:'공개'},
+{ym:'2011.11',era:'17대',gov:'이명박 정부',c:'c17',kind:'접수',title:'특별·광역시 자치구 조직 및 행정운영 관리실태 조사표 제출',org:'대전광역시 중구',committee:'지방행정체제개편추진위원회',folder:'특·광역시내 구 및 군 개편 추진',flow:'대전광역시 중구청장 → 지방행정체제개편추진위',approval:'유영단 주무관 → 박영민 자치담당 → 이천우 총무과장',files:['관리실태 조사표 제출.hwp','조사표(대전광역시 중구).hwp'],open:'공개'},
+{ym:'2012.03',era:'17대',gov:'이명박 정부',c:'c17',kind:'접수',title:'대도시 경쟁력 분석을 위한 갈등사례 제출',org:'대전광역시',committee:'지방행정체제개편추진위원회',folder:'특·광역시내 구 및 군 개편 추진',flow:'대전광역시장 → 지방행정체제개편추진위',approval:'유철 주무관 → 백영중 자치행정담당 → 김장원 자치행정과장',files:['대도시 경쟁력 분석을 위한 갈등사례 제출.hwp','대도시경쟁력 관련 갈등사례.hwp'],open:'공개'},
+{ym:'2012.05',era:'17대',gov:'이명박 정부',c:'c17',kind:'접수',title:'지방행정체제 개편 관련 정책건의서 제출',org:'충북 괴산군',committee:'지방행정체제개편추진위원회',folder:'시군구 통합 연구 및 추진',flow:'괴산군수 → 지방행정체제개편추진위',approval:'정영훈 주사 → 김주성 행정담당 → 박점석 행정과장 → 양권석 부군수 → 임각수 군수',files:['지방행정체제 개편 관련 정책건의서 제출.hwp','정책건의서 송부(2012.05.11).hwp'],open:'공개'},
+{ym:'2012.07',era:'17대',gov:'이명박 정부',c:'c17',kind:'생산',title:'공공기관 지방이전 관련 지역발전위원회 심의결과 통보 (제45차)',org:'지역발전위원회',committee:'지역발전위원회',folder:'지역개발 — 혁신도시 건설 특별위원회 운영',flow:'지역발전위원회 위원장 → 국토해양부장관',approval:'김동오 연구원(기안) → 신광호 과장(검토) → 서훈택 국장(전결)',files:['제45차 지역발전위원회 심의결과 통보.hwp','공공기관 지방이전 관련 심의결과 통보.hwp','120705 심의결과.hwp'],open:'공개',body:'1. 국토해양부 기획총괄과-1353(2012.05.18)호와 관련입니다.\\n2. 「국가균형발전특별법」 제22조 및 「공공기관 지방이전에 따른 혁신도시 건설 및 지원에 관한 특별법」 관련 조항의 규정에 의하여, 12개 이전공공기관의 지방이전계획 변경(안) 및 2개 이전공공기관 관련 안건에 대한 제45차 지역발전위원회 심의결과를 붙임과 같이 통보합니다.\\n붙임: 제45차 지역발전위원회 심의결과 1부. 끝.\\n(발신 지역발전위원회위원장 · 서울특별시 종로구 세종대로 지역발전위원회 · region.go.kr)'},
+{ym:'2013.03',era:'18대',gov:'박근혜 정부',c:'c18',kind:'접수',title:'인구 100만 이상 대도시 「기구·직급·정원기준 지원방안」 마련 조속시행 건의',org:'경기 수원시',committee:'지방행정체제개편추진위원회',folder:'대도시에 대한 특례',flow:'수원시장(염태영) → 지방행정체제개편추진위',approval:'강건구 조직팀장 → 이상훈 자치행정과장 → 김영규 기획조정실장 → 윤성균 제1부시장 → 염태영 시장',files:['기구·직급·정원기준 지원방안 조속시행 건의.hwp','개선 건의(결재1).hwp'],open:'공개'},
+{ym:'2013.04',era:'18대',gov:'박근혜 정부',c:'c18',kind:'생산',title:'제주특별자치도 FGI조사 결과보고',org:'지방행정체제개편추진위원회',committee:'지방행정체제개편추진위원회',folder:'지방분권 강화 (특행·교육·경찰)',flow:'위원회 내부 결과보고',approval:'구정서 주사(기안) → 정진헌 전문위원(협조) → 김영빈 과장(전결)',files:['제주특별자치도 FGI조사 결과보고.hwp','제주도 출장결과.hwp'],open:'공개'}
+];
+let erEra='all';
+function erRender(){
+  const g=document.getElementById('erecList'), f=document.getElementById('erFilter');
+  if(!g) return;
+  const list=ERECORDS.filter(r=>erEra==='all'||r.era===erEra);
+  const eras=['all',...new Set(ERECORDS.map(r=>r.era))];
+  f.style.display='flex';
+  f.innerHTML=eras.map(x=>`<button class="pg-chip ${x===erEra?'active':''}" onclick="erEra='${x}';erRender()">${x==='all'?'전체 '+ERECORDS.length+'건':x}</button>`).join('');
+  let html=''; let lastEra='';
+  list.forEach(r=>{
+    if(r.era!==lastEra){ html+=`<div class="er-era-head" style="color:var(--${r.c})">${r.era} ${r.gov} <span class="er-era-count">${ERECORDS.filter(x=>x.era===r.era).length}건</span></div>`; lastEra=r.era; }
+    html+=`<div class="er-item">
+      <div class="er-side"><div class="er-ym" style="color:var(--${r.c})">${r.ym}</div><span class="er-kind ${r.kind==='생산'?'k-doc':'k-recv'}">${r.kind==='생산'?'생산문서':'접수문서'}</span></div>
+      <div class="er-body">
+        <div class="er-title">${r.title}</div>
+        <div class="er-meta"><b>${r.org}</b> · 기록물철 「${r.folder}」 · ${r.open}</div>
+        <div class="er-flow">↔ ${r.flow}</div>
+        <div class="er-appr">결재 ${r.approval}</div>
+        <details class="er-files"><summary>첨부 ${r.files.length}건</summary>${r.files.map(x=>`<div class="er-file">📄 ${x}${r.pdf?` · <a href='${r.pdf}' target='_blank'>PDF 보기</a>`:''}</div>`).join('')}</details>${r.body?`<details class="er-body-view"><summary>📖 원문 보기 (텍스트 추출)</summary><div class="er-fulltext">${r.body.replace(/\\n/g,'<br>')}</div></details>`:''}
+      </div>
+    </div>`;
+  });
+  g.innerHTML=html;
+}
+erRender();
+
+// ═══ 용어사전 ═══
+const GLOSS=[
+['균특회계','16대','c16','국가균형발전특별회계(2005). 균형발전 사업 전용 재정. 이후 광특(2010)→지특(2015)→균특(2019)→지역균형발전특별회계(2023)로 개칭 반복.'],
+['혁신도시','16대','c16','수도권 공공기관을 지방 이전시켜 조성한 10개 신도시. 175개 기관 분산의 물리적 결과물.'],
+['행정중심복합도시','16대','c16','신행정수도 위헌 결정(2004) 이후 우회 입법으로 건설된 세종시. 중앙행정기관 다수 이전.'],
+['지역혁신체계(RIS)','16대','c16','산·학·연·관 협력으로 지역 스스로 혁신 역량을 만드는 체계. 참여정부 균형발전 이론의 축.'],
+['5도2촌','16대','c16','주 5일은 도시, 2일은 농촌에서 — 참여정부가 제안한 도농교류 생활양식.'],
+['5+2 광역경제권','17대','c17','수도·충청·호남·대경·동남 5대권 + 강원·제주 2특별권. 한국 최초의 초광역 정책 프레임.'],
+['선도산업','17대','c17','광역경제권별 2~4개 대표산업 집중 육성 전략. 인재양성사업과 연동.'],
+['기초생활권','17대','c17','시·군 단위 생활 인프라 정책 단위. 광역경제권의 보완 개념.'],
+['지역행복생활권','18대','c18','인접 시·군이 자율 구성하는 생활권(63곳). 거대담론 대신 체감 생활정책으로의 전환.'],
+['새뜰마을','18대','c18','달동네·쪽방촌 등 취약지역 생활여건 개조사업. 마이크로사이트로 브랜드화된 대표 사례.'],
+['지방일괄이양법','18대','c18','중앙 사무를 한 번에 지방 이양하는 입법 방식. 18대에 추진, 19대(2020)에 결실.'],
+['자치경찰제','19대','c19','시·도 소속 자치경찰이 생활안전·교통 등을 담당. 2021.07 전국 시행 — 20년 논의의 제도화.'],
+['주민자치회','19대','c19','읍·면·동 주민 대표기구. 17대 근린자치 논의에서 출발해 19대에 전국 확산.'],
+['특별지방자치단체','19대','c19','복수 지자체가 연합해 만드는 법인격 있는 광역 협력체. 부울경특별연합(2022)이 1호였으나 중단.'],
+['혁신도시 시즌2','19대','c19','이전 완료된 혁신도시의 정주여건·산학연 클러스터 강화 2단계 전략.'],
+['인구감소지역','19대','c19','법정 지정된 인구감소 위기 시·군·구 89곳(2021.10 첫 지정). 지원 특례의 근거.'],
+['지방소멸대응기금','20대','c20','인구감소 대응 전용 기금(연 1조원, 2022~). 위기 담론의 재정적 응답.'],
+['기회발전특구','20대','c20','기업 지방이전에 파격 세제혜택을 주는 특구(2024.06 첫 지정). 4대 특구의 중심.'],
+['교육발전특구','20대','c20','지자체·교육청이 함께 지역 교육생태계를 설계하는 특구(2024.02 시범). 교육개혁과 지방시대의 결합.'],
+['지방시대 종합계획','20대','c20','20년 분리됐던 균형발전계획+지방분권계획의 최초 통합 계획(2023~2027).'],
+['5극3특','21대','c21','5대 초광역권(수도·충청·호남·대경·동남) + 3대 특별자치도(강원·전북·제주). 국토 재편의 새 프레임.'],
+['지방주도성장','21대','c21','소멸 방어를 넘어 지방이 성장을 주도한다는 21대 패러다임. "균형발전 넘어".'],
+['지역순환경제','21대','c21','지역 안에서 생산-소비-투자가 순환하는 경제 구조. 21대 재정 전략의 새 키워드.'],
+['포괄보조금','21대','c21','용도를 정하지 않고 지자체가 자율 편성하는 보조금. 2026년 3.8조→10.6조 확대.']
+];
+function glossRender(q){
+  const g=document.getElementById('glossGrid'); if(!g)return;
+  const list=q?GLOSS.filter(x=>(x[0]+x[3]).includes(q)):GLOSS;
+  g.innerHTML=list.map(x=>`<div class="gloss-item"><div class="gi-term"><span class="gi-era" style="background:var(--${x[2]}-bg);color:var(--${x[2]})">${x[1]}</span>${x[0]}</div><div class="gi-def">${x[3]}</div></div>`).join('')||'<div class="gi-def">검색 결과 없음</div>';
+}
+function glossFilter(){glossRender(document.getElementById('glossSearch').value.trim());}
+glossRender('');
+
+// ═══ 통계 차트 (SVG) ═══
+function lineChart(id,data,opt){
+  const el=document.getElementById(id); if(!el)return;
+  const W=460,H=190,P={l:38,r:14,t:14,b:26};
+  const xs=data.map(d=>d[0]),ys=data.map(d=>d[1]);
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=opt.min??Math.min(...ys),y1=opt.max??Math.max(...ys);
+  const X=v=>P.l+(v-x0)/(x1-x0)*(W-P.l-P.r), Y=v=>H-P.b-(v-y0)/(y1-y0)*(H-P.t-P.b);
+  let s=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">`;
+  for(const gy of opt.grid||[]){s+=`<line x1="${P.l}" y1="${Y(gy)}" x2="${W-P.r}" y2="${Y(gy)}" stroke="${gy===opt.mark?'#c0354c':'#e4e4e8'}" stroke-dasharray="${gy===opt.mark?'5 4':'2 3'}"/><text x="${P.l-6}" y="${Y(gy)+4}" text-anchor="end" font-size="10" fill="#79747e">${gy}${opt.unit}</text>`;}
+  s+=`<polyline fill="none" stroke="${opt.color}" stroke-width="2.5" points="${data.map(d=>X(d[0])+','+Y(d[1])).join(' ')}"/>`;
+  for(const d of data){s+=`<circle cx="${X(d[0])}" cy="${Y(d[1])}" r="3.4" fill="${opt.color}"/><text x="${X(d[0])}" y="${H-8}" text-anchor="middle" font-size="10" fill="#57525e">${String(d[0]).slice(2)}</text>`;}
+  if(opt.callout){const c=opt.callout;s+=`<text x="${X(c[0])-6}" y="${Y(c[1])-10}" text-anchor="end" font-size="11" font-weight="700" fill="#c0354c">${c[2]}</text>`;}
+  el.innerHTML=s+'</svg>';
+}
+function barChart2(id,data,opt){
+  const el=document.getElementById(id); if(!el)return;
+  const W=460,H=200,P={l:38,r:10,t:16,b:40};
+  const y1=opt.max??Math.max(...data.map(d=>d[1]))*1.15;
+  const bw=(W-P.l-P.r)/data.length;
+  let s=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">`;
+  data.forEach((d,i)=>{
+    const h=d[1]/y1*(H-P.t-P.b), x=P.l+i*bw+bw*0.14, y=H-P.b-h;
+    s+=`<rect x="${x}" y="${y}" width="${bw*0.72}" height="${h}" rx="3" fill="${d[3]||opt.color}"/>`;
+    s+=`<text x="${x+bw*0.36}" y="${y-5}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#3b3742">${d[1]}${opt.unit||''}</text>`;
+    s+=`<text x="${x+bw*0.36}" y="${H-P.b+13}" text-anchor="middle" font-size="10" fill="#57525e">${d[0]}</text>`;
+    if(d[2])s+=`<text x="${x+bw*0.36}" y="${H-P.b+25}" text-anchor="middle" font-size="9" fill="#79747e">${d[2]}</text>`;
+  });
+  el.innerHTML=s+'</svg>';
+}
+lineChart('chartSudogwon',[[1970,28.7],[1980,35.5],[1990,42.8],[2000,46.3],[2010,49.2],[2019,50.0],[2024,50.8]],
+  {min:25,max:55,grid:[30,40,50],mark:50,unit:'%',color:'#1a4480',callout:[2019,50.0,'2019 — 사상 첫 50% 돌파']});
+barChart2('chartSomyeol',[[2017,85],[2020,105],[2022,113],[2024,130]],{color:'#9e3c1f',unit:'곳',max:160});
+barChart2('chartAccount',[['2005',5.4,'균특'],['2010',9.9,'광특'],['2015',10.4,'지특'],['2020',10.7,'균특'],['2023',11.7,'지균특']],{color:'#1a6b5a',unit:'조',max:14});
 </script>
 </body>
 </html>
